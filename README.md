@@ -5,3 +5,7 @@
 - `setup/`: `supabase-setup.sql` (run in the Supabase SQL Editor) and `SETUP.md` (the go-live guide).
 
 The app uses the Supabase publishable key only. Never add the secret or service_role key here.
+
+## Automatic updates
+
+Every change to `app/` on `main` is sent to Cloudflare Pages (dailybreadcircle.pages.dev) by `.github/workflows/deploy-app.yml`. It needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
