@@ -126,3 +126,9 @@ Moderators and admins see **Studio** on Today and in Me. Pick Post 3:4 (1080x144
 No database change. Upload the 5 app files to Cloudflare.
 
 New in Studio: photos fill the frame (drag to choose the crop, pinch or slider to zoom), Presets (5 starters plus your own, saved on this phone), Emphasis (tap words or Auto pick; colour, bigger, highlight, underline), Adjust (light, contrast, warmth, colour, highlights, shadows, sharpen), Edge (colour, strength, hard or soft, depth, from all edges, bottom, top, top and bottom, or sides), Effects (16, up to 3 at once, moving in reels), Living photo (water ripple and tree sway areas), Theme of the week (Verse tool), music whose final chord lands when the verse finishes, and captions for Instagram, TikTok, YouTube Shorts (title and description) and WhatsApp.
+
+## Version 1.9 and updating from now on
+
+The app now lives on GitHub in `alexis194/dailybreadcircle-legal`, inside the `app` folder (the privacy page stays at the top of the repository, served by GitHub Pages). Cloudflare Pages is connected to that repository and `wrangler.toml` tells it to publish the `app` folder. Every change saved to the `main` branch goes live on dailybreadcircle.pages.dev by itself within about a minute. No more zip uploads.
+
+Version 1.9: new home page and design; Create places the member's photo automatically (no layouts, no frames, Post or Status kept) and backgrounds come only from Daily Bread photos added in Me > Scene gallery. Share the moment still uses the member's own photo.
