@@ -1,0 +1,65 @@
+<div id="app" class="p2r">
+  <header class="p2r-top">
+    <a class="p2r-brand" href="./" aria-label="Pic2Reel home">__LOGO__<span>Pic2Reel</span></a>
+    <button class="p2r-cta sm" type="button" data-start="reel">Start</button>
+  </header>
+
+  <section class="x-hero">
+    <div class="x-hero-txt">
+      <span class="x-pill">Free · No sign up · Works on your phone</span>
+      <h1>Turn any photo into a <em>Reel</em> with a Bible verse and music</h1>
+      <p class="x-lead">Pick a photo, choose a verse, and Pic2Reel makes it move: gentle camera shots, living water and clouds, words that appear one by one, and calm music that ends with the verse. Ready for Instagram, TikTok, YouTube Shorts and WhatsApp.</p>
+      <div class="x-hero-btns">
+        <button class="p2r-cta" type="button" data-start="reel">🎬 Make a Reel</button>
+        <button class="p2r-ghost" type="button" data-start="story">Story 9:16</button>
+        <button class="p2r-ghost" type="button" data-start="post">Post 3:4</button>
+      </div>
+    </div>
+    <div class="x-phone"><canvas id="hero-cv" width="360" height="640" aria-label="Example reel"></canvas></div>
+  </section>
+
+  <section class="x-blk">
+    <div class="x-blk-h"><h2>My photos <small id="lib-count"></small></h2>
+      <div class="row" style="gap:8px">
+        <label class="p2r-ghost sm">＋ Add photos<input type="file" id="lib-add" accept="image/*" multiple class="hide"></label>
+        <button class="p2r-cta sm" type="button" id="lib-reel">Reel from several</button></div></div>
+    <div class="lib-grid" id="lib"></div>
+    <p class="x-fine">Your photos stay on this phone. Nothing is uploaded to the internet.</p>
+  </section>
+
+  <section class="x-blk">
+    <div class="x-blk-h"><h2>Your brand</h2></div>
+    <p class="x-fine" style="margin:-4px 0 12px">Every post, story and reel stays clean: just a small logo and name at the bottom. Choose whose.</p>
+    <div id="brand"></div>
+  </section>
+
+  <section class="x-blk">
+    <div class="x-blk-h"><h2>Everything in one free studio</h2></div>
+    <div class="x-feat">
+      <div><b>🎬 Camera shots</b><span>Wide, close up and slow pan, chosen for you, with an opening hook.</span></div>
+      <div><b>🌊 Living photo</b><span>Draw around water, clouds, trees, grass, flowers or a flag and it moves gently.</span></div>
+      <div><b>🎵 17 music styles</b><span>Made right on your phone, and the last chord lands as the verse ends.</span></div>
+      <div><b>📖 The whole Bible</b><span>43 topics, all 66 books, a theme for the week, or type any verse. Or write your own words.</span></div>
+      <div><b>🌅 Weather and seasons</b><span>Sunrise, sunset, night, rain, wind, storm, lightning, snow, autumn leaves and more.</span></div>
+      <div><b>✨ Filters and effects</b><span>13 filters, light and sharpness, edge glow, stars, diamonds, gold dust, water drops, petals and more.</span></div>
+      <div><b>🖋 Beautiful words</b><span>17 fonts, strong words highlighted for you, drag the text anywhere.</span></div>
+      <div><b>#️⃣ Captions that get found</b><span>Ready captions and the best hashtags for Instagram, TikTok, YouTube and WhatsApp.</span></div>
+    </div>
+  </section>
+
+  <section class="x-blk">
+    <div class="x-blk-h"><h2>How it works</h2></div>
+    <ol class="x-steps">
+      <li><b>Pick your photos</b><span>One photo, or several of the same place for a moving story.</span></li>
+      <li><b>Choose a verse and a look</b><span>Tap a preset, or adjust everything yourself.</span></li>
+      <li><b>Tap Done and share</b><span>Your reel records on the phone, then share it or save it to Photos.</span></li>
+    </ol>
+    <button class="p2r-cta wide" type="button" data-start="reel">Make my first reel</button>
+  </section>
+
+  <footer class="p2r-foot">
+    <p>Pic2Reel is free. It works best in Safari on iPhone and Chrome on Android.</p>
+    <p>From the makers of <a href="https://dailybreadcircle.pages.dev" rel="noopener">Daily Bread Circle</a>, a daily Bible verse community.</p>
+    <p class="x-fine">Bible text: World English Bible (public domain).</p>
+  </footer>
+</div>
