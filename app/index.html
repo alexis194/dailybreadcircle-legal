@@ -2707,7 +2707,7 @@ function stFxOne(c,W,H,t,k,amt){
 function stFx(c,W,H,t){const tt=t*(st.fxSpeed||1);(st.fx||[]).forEach(f=>stFxOne(c,W,H,tt,f.k,f.amt));}
 
 /* ---------- presets ---------- */
-const ST_PRESET_KEYS=['font','size','color','style','pos','filter','adj','edge','fx','es','anim','pmove','music','custom','fit','emode','motionAmt','fxSpeed','autoColor','hook'];
+const ST_PRESET_KEYS=['font','size','color','tfx','refCol','style','pos','filter','adj','edge','fx','es','anim','pmove','music','custom','fit','emode','motionAmt','fxSpeed','autoColor','hook'];
 const ST_BUILTIN=[
   ['Golden morning',{font:'Playfair',color:'#FFFFFF',style:'shadow',filter:'Golden',adj:{light:6,contrast:8,warmth:22,color:8,sharpen:20,highlights:-10,shadows:12},edge:{on:true,color:'#000000',amount:0.55,soft:0.75,depth:0.4,dir:'bottom'},fx:[{k:'gold',amt:0.5},{k:'rays',amt:0.6}],es:{color:true,colorV:'#F2D07A',big:true,hl:false,hlV:'#E2B93B',ul:false},anim:'words',pmove:'zoomin',music:'Morning Light'}],
   ['Calm night',{font:'Cormorant',color:'#FAF1DC',style:'shadow',filter:'Night',adj:{light:0,contrast:6,warmth:-10,color:-5,sharpen:10,highlights:0,shadows:10},edge:{on:true,color:'#000000',amount:0.75,soft:0.6,depth:0.45,dir:'all'},fx:[{k:'stars',amt:0.6},{k:'fireflies',amt:0.4}],es:{color:true,colorV:'#F2D07A',big:false,hl:false,hlV:'#E2B93B',ul:true},anim:'fade',pmove:'float',music:'Night Prayer'}],
@@ -2747,7 +2747,7 @@ function stDefaults(){
     adj:{light:0,contrast:0,warmth:0,color:0,sharpen:0,highlights:0,shadows:0},edge:{on:false,color:'#000000',amount:0.65,soft:0.6,depth:0.35,dir:'all'},
     fx:[],fxSel:null,emph:[],emode:'auto',motionAmt:1,fxSpeed:1,autoColor:true,hook:{on:true,text:''},es:{color:true,colorV:'#F2D07A',big:true,hl:false,hlV:'#E2B93B',ul:false},cur:0,
     alive:{water:0,waterAmt:0.5,trees:0,treesAmt:0.5,speed:1,regions:[],sel:-1,drawing:false},
-    font:'Fraunces',size:1,pos:{preset:'middle',cx:0.5,cy:0.5,align:'center'},color:'#FFFFFF',style:'shadow',
+    font:'Fraunces',size:1,pos:{preset:'middle',cx:0.5,cy:0.5,align:'center'},color:'#FFFFFF',tfx:'none',refCol:'auto',style:'shadow',
     anim:'words',pmove:'shots',music:'Peaceful Piano',custom:null,tool:'verse',seed:1,vtab:'time',topic:'Peace',book:'Psalms'};
 }
 function stEl(sel){return $(sel,$('#studio'));}
@@ -2921,8 +2921,36 @@ function stTimeline(L){
   const D=Math.min(48,Math.max(8,vEnd+3.4)); // the last chord lands at vEnd and rings out to silence
   return {T0,R,D,vEnd,out:1.2,hookOn};
 }
+const ST_TCOLS=[['#FFFFFF','White'],['#FAF1DC','Cream'],['#F2D07A','Gold'],['#FFB4A2','Coral'],['#FFD6E0','Pink'],['#9BE7C4','Mint'],['#BFE3F2','Sky'],['#D7C6FF','Lavender'],['#1E1B16','Black'],['#14213D','Navy'],['#1F5F5B','Teal'],['#7A2E2E','Wine']];
+const ST_TFX=[['none','Plain'],['outline','Outline'],['glow','Glow'],['neon','Neon'],['gold','Gold foil'],['sunset','Sunset'],['shine','✨ Shine'],['3d','3D'],['emboss','Emboss'],['long','Long shadow']];
+function stTextFx(c,txt,x,y,ws,fill,fx,t,W){
+  const [r,g,b]=stRgb(fill.startsWith('#')?fill:'#FFFFFF'),dark=0.299*r+0.587*g+0.114*b<140;
+  const plain=()=>{c.fillStyle=fill;c.fillText(txt,x,y);};
+  if(['glow','neon','gold','sunset','shine','emboss'].includes(fx)){c.save();c.shadowColor='rgba(0,0,0,0.6)';c.shadowBlur=ws*0.32;c.shadowOffsetY=ws*0.03;c.fillStyle=fx==='gold'?'#B07A1C':fx==='sunset'?'#E8806E':fill;c.fillText(txt,x,y);c.restore();} // keeps words readable on bright photos
+  if(fx==='outline'){c.save();c.shadowColor='transparent';c.lineJoin='round';c.lineWidth=Math.max(2,ws*0.1);c.strokeStyle=dark?'rgba(255,255,255,0.95)':'rgba(10,10,12,0.92)';c.strokeText(txt,x,y);c.restore();plain();return;}
+  if(fx==='glow'){c.save();c.shadowColor=fill;c.shadowBlur=ws*0.6;c.shadowOffsetY=0;plain();c.shadowBlur=ws*0.25;plain();c.restore();return;}
+  if(fx==='neon'){c.save();c.shadowColor=fill;c.shadowBlur=ws*0.75;c.shadowOffsetY=0;c.lineWidth=Math.max(2,ws*0.07);c.strokeStyle=fill;c.strokeText(txt,x,y);c.shadowBlur=ws*0.3;c.fillStyle='#FFFFFF';c.fillText(txt,x,y);c.restore();return;}
+  if(fx==='gold'||fx==='sunset'){const gr=c.createLinearGradient(0,y,0,y+ws*1.05);
+    if(fx==='sunset'){gr.addColorStop(0,'#FFE29A');gr.addColorStop(0.5,'#FFA26B');gr.addColorStop(1,'#FF6F91');}
+    else{gr.addColorStop(0,'#FFF6C8');gr.addColorStop(0.42,'#F2C14E');gr.addColorStop(0.58,'#D9A02B');gr.addColorStop(1,'#8F5E12');}
+    c.save();c.shadowColor='rgba(0,0,0,0.5)';c.shadowBlur=ws*0.18;c.shadowOffsetY=ws*0.04;c.fillStyle=gr;c.fillText(txt,x,y);c.restore();return;}
+  if(fx==='shine'){const u=t===Infinity?0.38:((t*0.32)%1.5)-0.25,gr=c.createLinearGradient(0,0,W,W*0.25),cl=v=>Math.min(1,Math.max(0,v));
+    gr.addColorStop(0,fill);gr.addColorStop(cl(u-0.09),fill);gr.addColorStop(cl(u),'#FFFFFF');gr.addColorStop(cl(u+0.09),fill);gr.addColorStop(1,fill);
+    c.save();c.fillStyle=gr;c.fillText(txt,x,y);c.restore();return;}
+  if(fx==='3d'){c.save();c.shadowColor='transparent';const d=Math.max(2,ws*0.07),step=Math.max(1,d/6);c.fillStyle=dark?'rgba(255,255,255,0.5)':'rgba(0,0,0,0.6)';for(let k=d;k>0;k-=step)c.fillText(txt,x+k,y+k);c.restore();plain();return;}
+  if(fx==='emboss'){c.save();c.shadowColor='transparent';c.fillStyle='rgba(0,0,0,0.6)';c.fillText(txt,x+ws*0.03,y+ws*0.035);c.fillStyle='rgba(255,255,255,0.65)';c.fillText(txt,x-ws*0.018,y-ws*0.018);c.restore();plain();return;}
+  if(fx==='long'){c.save();c.shadowColor='transparent';c.fillStyle='rgba(0,0,0,0.1)';const n=Math.round(ws*0.28);for(let k=n;k>0;k-=2)c.fillText(txt,x+k,y+k);c.restore();plain();return;}
+  plain();
+}
+// Picks a text colour that reads well on the photo behind the words
+function stBestColour(){
+  if(!stLast||!stRes||!stRes.length)return null;const {W,H,L}=stLast,cv=document.createElement('canvas');cv.width=Math.round(W/4);cv.height=Math.round(H/4);const c=cv.getContext('2d');c.scale(0.25,0.25);
+  const i=Math.min(stRes.length-1,st.cur||0);stDrawPhoto(c,W,H,stRes[i],0.5,i,st.fit,0);stEdge(c,W,H);
+  const b=L.box,d=c.getImageData(Math.max(0,b.x/4),Math.max(0,b.y/4),Math.max(1,b.w/4),Math.max(1,b.h/4)).data;let s=0,n=0;for(let k=0;k<d.length;k+=16){s+=0.299*d[k]+0.587*d[k+1]+0.114*d[k+2];n++;}
+  const lum=s/Math.max(1,n);return lum>150?{color:'#1E1B16',em:'#1F5F5B',style:'none'}:lum>110?{color:'#FFFFFF',em:'#F2D07A',style:'box'}:{color:'#FFFFFF',em:'#F2D07A',style:'shadow'};
+}
 function stDrawWords(c,W,H,L,t,TL){
-  const col=st.color, gold=col==='#F2D07A'?'#FFFFFF':'#F2D07A', still=t===Infinity, es=st.es||{};
+  const col=st.color, still=t===Infinity, es=st.es||{}, rc=st.refCol||'auto', gold=rc==='white'?'#FFFFFF':rc==='em'?(es.colorV||'#F2D07A'):(rc.startsWith&&rc.startsWith('#'))?rc:(col==='#F2D07A'?'#FFFFFF':'#F2D07A');
   if(st.style==='box'){c.save();c.globalAlpha=still?1:Math.min(1,Math.max(0,(t-TL.T0+0.4)/0.6));c.fillStyle='rgba(12,12,14,0.42)';rr(c,L.box.x,L.box.y,L.box.w,L.box.h,W*0.03);c.fill();c.restore();}
   c.save();c.textBaseline='top';c.textAlign='left';
   const shadow=()=>{if(st.style==='shadow'){c.shadowColor='rgba(0,0,0,0.6)';c.shadowBlur=L.size*0.35;c.shadowOffsetY=2;}else{c.shadowColor='transparent';c.shadowBlur=0;}};
@@ -2936,7 +2964,9 @@ function stDrawWords(c,W,H,L,t,TL){
     }
     shadow();if(w.em&&es.hl)c.shadowColor='transparent';
     if(st.anim==='glow'){c.shadowColor='rgba(242,208,122,0.9)';c.shadowBlur=L.size*(0.5+0.25*Math.sin((still?0:t)*2));}
-    c.fillStyle=fill;c.fillText(txt,w.x,y);
+    const fx=w.em&&es.fx&&es.fx!=='same'?es.fx:(st.tfx||'none');
+    if(fx!=='none'&&fx!=='shine'&&st.style==='shadow'){c.shadowColor='transparent';c.shadowBlur=0;}
+    stTextFx(c,txt,w.x,y,w.ws,fill,fx,t,W);
     if(w.em&&es.ul){c.shadowColor='transparent';c.fillStyle=es.color?es.colorV:(es.hl?es.hlV:fill);c.fillRect(w.x,y+w.ws*1.02,tw,Math.max(3,w.ws*0.07));}
   };
   const p=still?1:(t-TL.T0)/TL.R;
@@ -3144,13 +3174,19 @@ function stPanel(){
     P.innerHTML=`<div class="st-row">${chipsHTML([['auto','✨ Auto highlight'],['manual','👆 Choose words'],['none','No highlight']],em,'emode')}</div>
       <p class="st-note" style="padding:0 14px">${em==='auto'?'The app picks the strongest words in every verse.':em==='manual'?(st.emph||[]).length+' chosen. Tap words on the preview to add or remove them.':'Every word looks the same.'}</p>
       <div class="${em==='none'?'hide':''}">
-      <div class="st-row"><button type="button" class="st-chip ${es.color?'on2':''}" data-et="color">Colour</button>${dots([['#F2D07A','Gold'],['#FFFFFF','White'],['#FFB4A2','Coral'],['#9BE7C4','Mint'],['#BFE3F2','Sky'],['#FFD6E0','Pink']],es.colorV,'ecol')}
+      <div class="st-row"><button type="button" class="st-chip ${es.color?'on2':''}" data-et="color">Colour</button>${dots(ST_TCOLS,es.colorV,'ecol')}<label class="st-dot st-pick" aria-label="Any colour"><input type="color" id="em-any" value="${es.colorV||'#F2D07A'}"></label></div>
+      <div class="st-row">
         <span class="st-sep"></span><button type="button" class="st-chip ${es.big?'on2':''}" data-et="big">Bigger</button><button type="button" class="st-chip ${es.ul?'on2':''}" data-et="ul">Underline</button></div>
-      <div class="st-row"><button type="button" class="st-chip ${es.hl?'on2':''}" data-et="hl">Highlight</button>${dots([['#E2B93B','Gold'],['#FFFFFF','White'],['#1F5F5B','Teal'],['#C9705A','Rose'],['#14213D','Navy'],['#9BE7C4','Mint']],es.hlV,'ehl')}</div></div>`;
+      <div class="st-row"><button type="button" class="st-chip ${es.hl?'on2':''}" data-et="hl">Highlight</button>${dots([['#E2B93B','Gold'],['#FFFFFF','White'],['#1F5F5B','Teal'],['#C9705A','Rose'],['#14213D','Navy'],['#9BE7C4','Mint'],['#FFB4A2','Coral'],['#D7C6FF','Lavender'],['#1E1B16','Black']],es.hlV,'ehl')}<label class="st-dot st-pick" aria-label="Any highlight colour"><input type="color" id="hl-any" value="${es.hlV||'#E2B93B'}"></label></div>
+      <div class="st-row"><span class="st-note">Effect</span>${chipsHTML([['same','Same as text'],...ST_TFX],es.fx||'same','efx')}</div>
+      <p class="st-note" style="padding:0 14px;white-space:normal">Tip: try Gold foil or Glow on the strong words, with plain white text around them.</p></div>`;
     $$('[data-emode]',P).forEach(b=>b.onclick=()=>{st.emode=b.dataset.emode;if(st.emode==='auto')stAutoEmph();if(st.emode==='manual'&&!(st.emph||[]).length)toast('Tap the words you want to stand out');stRefresh();});
     $$('[data-et]',P).forEach(b=>b.onclick=()=>{const k=b.dataset.et;es[k]=!es[k];if(!(st.emph||[]).length)stAutoEmph();stRefresh();});
     $$('[data-ecol]',P).forEach(b=>b.onclick=()=>{es.colorV=b.dataset.ecol;es.color=true;stRefresh();});
     $$('[data-ehl]',P).forEach(b=>b.onclick=()=>{es.hlV=b.dataset.ehl;es.hl=true;stRefresh();});
+    if($('#em-any'))$('#em-any').oninput=e=>{es.colorV=e.target.value;es.color=true;stRedrawFast();};if($('#em-any'))$('#em-any').onchange=()=>stPanel();
+    if($('#hl-any'))$('#hl-any').oninput=e=>{es.hlV=e.target.value;es.hl=true;stRedrawFast();};if($('#hl-any'))$('#hl-any').onchange=()=>stPanel();
+    $$('[data-efx]',P).forEach(b=>b.onclick=()=>{es.fx=b.dataset.efx;if(!(st.emph||[]).length)stAutoEmph();stRefresh();});
   }else if(T==='adjust'){
     const rows=[['light','☀️ Light'],['contrast','◐ Contrast'],['warmth','🌡 Warmth'],['color','🎨 Colour'],['highlights','Highlights'],['shadows','Shadows']];
     P.innerHTML=rows.map(([k,l])=>slider('aj-'+k,l,-100,100,1,st.adj[k]||0)).join('')+slider('aj-sharpen','🔍 Sharpen',0,100,1,st.adj.sharpen||0)+`<div class="st-row"><button type="button" class="st-chip" id="aj-reset">Reset all</button></div>`;
@@ -3266,13 +3302,21 @@ function stPanel(){
     P.innerHTML=`<div class="st-row"><span class="st-note">✨ Fancy</span>${ST_FONTS.filter(f=>f[4]).map(fchip).join('')}</div>
       <div class="st-row"><span class="st-note">Classic</span>${ST_FONTS.filter(f=>!f[4]).map(fchip).join('')}</div>
       <div class="st-row">${chipsHTML([['top','Top'],['middle','Middle'],['bottom','Bottom'],['side','Side']],st.pos.preset,'pos')}<span class="st-sep"></span>
-        ${[['#FFFFFF','White'],['#FAF1DC','Cream'],['#F2D07A','Gold']].map(([c,l])=>`<button type="button" class="st-dot ${st.color===c?'on':''}" data-col="${c}" style="background:${c}" aria-label="${l}"></button>`).join('')}</div>
+        </div>
+      <div class="st-row"><span class="st-note">Colour</span><button type="button" class="st-chip on2" id="tx-best">🪄 Best for this photo</button>${dots(ST_TCOLS,st.color,'col')}<label class="st-dot st-pick" aria-label="Any colour"><input type="color" id="tx-any" value="${st.color}"></label></div>
+      <div class="st-row"><span class="st-note">Effect</span>${chipsHTML(ST_TFX,st.tfx||'none','tfx')}</div>
+      <div class="st-row"><span class="st-note">Reference</span>${chipsHTML([['auto','Auto'],['white','White'],['em','Like highlight']],(st.refCol||'auto').startsWith('#')?'':(st.refCol||'auto'),'rcol')}${dots(ST_TCOLS.slice(0,8),st.refCol||'','rcd')}</div>
       <div class="st-row"><span class="st-note">Size</span><input type="range" id="st-size" min="0.6" max="1.6" step="0.05" value="${st.size}" aria-label="Text size">
         ${chipsHTML([['shadow','Shadow'],['box','Soft box'],['none','Plain']],st.style,'sty')}</div>`;
     $$('[data-font]',P).forEach(b=>b.onclick=async()=>{st.font=b.dataset.font;await stRedraw(true);stPanel();});
     $$('[data-pos]',P).forEach(b=>b.onclick=()=>{const k=b.dataset.pos,story=st.fmt!=='post';
       st.pos={preset:k,align:k==='side'?'left':'center',cx:k==='side'?0.31:0.5,cy:{top:story?0.27:0.27,middle:0.47,bottom:story?0.63:0.7,side:0.47}[k]};stRefresh();});
     $$('[data-col]',P).forEach(b=>b.onclick=()=>{st.color=b.dataset.col;stRefresh();});
+    $('#tx-any').oninput=e=>{st.color=e.target.value;stRedrawFast();};$('#tx-any').onchange=()=>stPanel();
+    $('#tx-best').onclick=()=>{const r=stBestColour();if(!r)return toast('Add a photo first');st.color=r.color;st.style=r.style;st.es.colorV=r.em;st.es.color=true;stRefresh();toast(r.color==='#1E1B16'?'Light photo: dark words read best':'Dark photo: light words with gold highlights');};
+    $$('[data-tfx]',P).forEach(b=>b.onclick=()=>{st.tfx=b.dataset.tfx;stRefresh();});
+    $$('[data-rcol]',P).forEach(b=>b.onclick=()=>{st.refCol=b.dataset.rcol;stRefresh();});
+    $$('[data-rcd]',P).forEach(b=>b.onclick=()=>{st.refCol=b.dataset.rcd;stRefresh();});
     $$('[data-sty]',P).forEach(b=>b.onclick=()=>{st.style=b.dataset.sty;stRefresh();});
     $('#st-size').oninput=e=>{st.size=+e.target.value;stRedraw();};
   }else if(T==='filter'){
@@ -3330,7 +3374,7 @@ async function stRedraw(fontChanged){
   stFrame(c,W,H,Infinity,L,TL);stOverlay(c,W,H);
   stLiveMaybe();
 }
-function stLiveWanted(){return !!st&&stMoving()&&['effects','alive','edge','filter','adjust'].includes(st.tool)&&!st.alive.drawing&&!$('#st-full');}
+function stLiveWanted(){return !!st&&stMoving()&&['effects','alive','edge','filter','adjust','text','emph'].includes(st.tool)&&!st.alive.drawing&&!$('#st-full');}
 function stLiveMaybe(){const tag=$('#st-livetag');if(stLiveWanted()){if(!stPrev)stLive();}else if(tag)tag.classList.add('hide');}
 function stLive(){ // the photo, its moving parts and the effects keep moving while you edit; the words stay finished
   if(!stLast)return;stStopPreview();const run={stop:false,live:true};stPrev=run;const cv=stEl('#st-cv');if(!cv)return;const c=cv.getContext('2d'),p0=performance.now();
