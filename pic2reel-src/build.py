@@ -94,6 +94,7 @@ stu=stu[:i]+r'''function stCaption(app){
 }
 '''+stu[j:]
 # file names and share screen
+rep("nm=`daily-bread-circle-${st.slot}-${f}-${ymd()}.jpg`","nm=`pic2reel-${st.slot}-${f}-${ymd()}.jpg`")
 rep("name:`daily-bread-circle-${st.slot}-${ymd()}.${r.ext}`","name:`pic2reel-${st.slot}-${ymd()}.${r.ext}`")
 rep("name:`daily-bread-circle-${st.slot}-${st.fmt}-${ymd()}.jpg`","name:`pic2reel-${st.slot}-${st.fmt}-${ymd()}.jpg`")
 rep('''\n        <button type="button" class="sh-app" data-app="community"><span style="background:#B9782E">${ic('people',22)}</span>Community</button></div>''','</div>')

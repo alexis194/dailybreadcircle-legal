@@ -172,9 +172,28 @@ body.st-open{overflow:hidden}
 .st-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:4px 12px}
 .st-stage canvas,.st-stage img,.st-stage video{max-width:100%;max-height:100%;border-radius:12px;display:block;touch-action:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .st-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.st-mbar{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px;z-index:3;max-width:calc(100% - 40px);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.st-mbar{display:flex;align-items:center;gap:2px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px;z-index:3;max-width:calc(100% - 40px);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .st-mbar button{border:0;background:none;color:#fff;font:600 13.5px Inter,sans-serif;min-height:38px;min-width:38px;border-radius:999px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st-mbar .st-mplay{padding:0 12px;max-width:220px}.st-mbar.on .st-mplay{background:#E2B93B;color:#111}
+.st-pvtop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:1px solid #F4F1EA;background:none;color:#F4F1EA;font:700 15px Inter,sans-serif;min-height:44px;min-width:52px;padding:0 8px;border-radius:14px;cursor:pointer;line-height:1}
+.st-pvtop span{font-size:10.5px;font-weight:600;margin-top:2px}
+.st-top .st-seg button{font-size:12.5px}
+.st-pvrow{display:flex;gap:8px;align-items:center;justify-content:center;padding:6px 12px 2px;flex-wrap:wrap}
+.st-pv{border:0;background:#F4F1EA;color:#111;font:700 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.st-livetag{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#9BE7A0;font:700 12px Inter,sans-serif;padding:5px 10px;border-radius:999px;pointer-events:none;z-index:3}
+.st-drawban{position:absolute;top:10px;left:16px;right:16px;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(0,0,0,.72);color:#fff;border:1px solid #F2D07A;border-radius:16px;padding:10px 12px;font:500 13px Inter,sans-serif;text-align:center;z-index:4}
+.st-drawban b{font-size:15px;color:#F2D07A}.st-drawban button{margin-top:6px;border:0;background:#2A2A30;color:#fff;border-radius:999px;min-height:34px;padding:0 14px;font:600 13px Inter,sans-serif}
+.al-how{padding:4px 14px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#EDE9E0;align-items:flex-start}
+.al-steps{display:flex;gap:6px;flex-wrap:wrap}.al-step{font:600 12px Inter,sans-serif;padding:4px 10px;border-radius:999px;background:#1F1F23;color:#8F8A80}.al-step.on{background:#E2B93B;color:#111}.al-step.done{background:#1F2A29;color:#9BE7C4}
+.al-big{border:0;background:#E2B93B;color:#111;font:700 15px Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:999px;cursor:pointer}
+.al-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:4px 12px}
+.al-type{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid #34343A;background:#1A1A1E;color:#EDE9E0;border-radius:12px;padding:8px 2px;font:600 11.5px Inter,sans-serif;cursor:pointer}
+.al-type span{font-size:22px}.al-type.on{border-color:#E2B93B;color:#E2B93B}
+.st-full{position:absolute;inset:0;background:#000;display:flex;flex-direction:column;z-index:30;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.st-fullstage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:10px}
+.st-fullstage canvas{max-width:100%;max-height:100%;border-radius:12px}
+.st-fbar{position:absolute;left:24px;right:24px;bottom:16px;height:4px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden}.st-fbar span{display:block;height:100%;width:0;background:#E2B93B}
+.st-fctl{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px 12px;flex-wrap:wrap}
 .st-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);font-size:12px;padding:6px 12px;border-radius:999px;pointer-events:none;transition:opacity .4s}
 .st-panel{min-height:132px;max-height:190px;overflow-y:auto;padding:8px 0 4px;border-top:1px solid #222}
 .st-row{display:flex;gap:8px;overflow-x:auto;padding:4px 12px;align-items:center;scrollbar-width:none}
@@ -213,7 +232,7 @@ body.st-open{overflow:hidden}
 .studio input[type=color]{width:34px;height:34px}
 .sh-tags{display:flex;flex-direction:column;gap:6px;margin-top:8px}.sh-tags>div{display:flex;flex-wrap:wrap;gap:6px}.sh-tag{background:#1F2A29;color:#9BE7C4;border-radius:999px;padding:5px 10px;font:600 12.5px Inter,sans-serif}
 .st-making{padding:16px 20px}.st-bar{height:8px;background:#26262B;border-radius:9px;overflow:hidden;margin:12px 0 8px}.st-bar span{display:block;height:100%;width:0;background:#E2B93B;transition:width .2s}
-.st-share{position:absolute;inset:0;background:#0E0E10;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.st-share{position:absolute;inset:0;z-index:25;background:#0E0E10;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 .sh-body{padding:8px 14px 14px}
 .sh-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sh-app{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:#EDE9E0;font:600 12px Inter,sans-serif;cursor:pointer;min-height:70px}
@@ -997,7 +1016,7 @@ const ST_HOOKS={'Hope':'When you feel like giving up, read this','Peace':'Feelin
   'Purpose':'You were made for more','Morning':'Start your morning with this','Evening':'Before you sleep tonight, read this','Christmas':'The best news ever told','Easter':'He is risen. Read this'};
 function stHookText(){if(st.hook&&st.hook.text&&st.hook.text.trim())return st.hook.text.trim();if(st.own)return 'Read this slowly';let t='Hope';try{t=stTopicOf();}catch(e){}return ST_HOOKS[t]||'A word from God for you today';}
 function stTimeline(L){
-  const hookOn=st.fmt==='reel'&&st.hook&&st.hook.on, n=L.count, T0=hookOn?2.6:0.8;
+  const hookOn=stMoving()&&st.hook&&st.hook.on, n=L.count, T0=hookOn?2.6:0.8;
   const R={words:n/2.6,fade:1.8,rise:L.lines.length*1.0,glow:2.4,type:L.chars/20}[st.anim]||n/2.6;
   const vEnd=T0+R+0.9;               // the verse and its reference have fully appeared
   const D=Math.min(48,Math.max(8,vEnd+3.4)); // the last chord lands at vEnd and rings out to silence
@@ -1057,7 +1076,7 @@ function stFrame(c,W,H,t,L,TL){
   const xf=0.8; if(!still&&i<n-1&&tt>(i+1)*seg-xf){c.save();c.globalAlpha=(tt-((i+1)*seg-xf))/xf;stDrawPhoto(c,W,H,stRes[i+1],0,i+1,st.fit,t);c.restore();}
   const f=(ST_FILTERS.find(x=>x[0]===st.filter)||ST_FILTERS[0])[1];
   const g=c.createRadialGradient(W/2,H/2,Math.min(W,H)*0.3,W/2,H/2,Math.max(W,H)*0.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${0.14+(f.v||0)})`);c.fillStyle=g;c.fillRect(0,0,W,H);
-  if(st.autoColor&&!still&&st.fmt==='reel'){ // colours drift gently from shot to shot
+  if(st.autoColor&&!still&&stMoving()){ // colours drift gently from shot to shot
     const tints=[[255,190,110],[255,140,150],[110,180,210],[255,215,140],[180,140,230]],u=t*0.16,k=Math.floor(u)%tints.length,fr=u%1,a=tints[k],b=tints[(k+1)%tints.length],m=fr*fr*(3-2*fr);
     c.save();c.globalCompositeOperation='soft-light';c.fillStyle=`rgba(${Math.round(a[0]+(b[0]-a[0])*m)},${Math.round(a[1]+(b[1]-a[1])*m)},${Math.round(a[2]+(b[2]-a[2])*m)},0.32)`;c.fillRect(0,0,W,H);c.restore();}
   stEdge(c,W,H);stFx(c,W,H,still?0:t);
@@ -1140,18 +1159,23 @@ async function openStudio(){
   el.innerHTML=`<header class="st-top">
       <button class="st-ic" type="button" id="st-x" aria-label="Close Studio">${ic('close',22)}</button>
       <div class="st-seg" id="st-fmt">${[['post','Post 3:4'],['story','Story'],['reel','Reel']].map(([k,l])=>`<button type="button" data-f="${k}">${l}</button>`).join('')}</div>
+      <button class="st-pvtop" type="button" id="st-pvtop" aria-label="Preview">▶<span>Preview</span></button>
       <button class="st-done" type="button" id="st-done">Done</button></header>
     <div class="st-stage" id="st-stage"><canvas id="st-cv" aria-label="Preview"></canvas>
       <button class="st-play hide" type="button" id="st-play" aria-label="Play the reel"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></button>
-      <div class="st-mbar hide" id="st-mbar" role="group" aria-label="Music"><button type="button" id="st-mprev" aria-label="Previous music">‹</button><button type="button" id="st-mplay" class="st-mplay"></button><button type="button" id="st-mnext" aria-label="Next music">›</button></div>
+      <div class="st-livetag hide" id="st-livetag">● Live preview</div>
+      <div class="st-drawban hide" id="st-drawban"><b>✏️ Trace around the part you want to move</b><span>Lift your finger to finish</span><button type="button" id="st-drawx">Cancel</button></div>
       <div class="st-hint" id="st-hint">Drag the words or the photo. Pinch to zoom.</div></div>
+    <div class="st-pvrow"><button type="button" class="st-pv" id="st-pv">▶ Preview</button>
+      <div class="st-mbar hide" id="st-mbar" role="group" aria-label="Music"><button type="button" id="st-mprev" aria-label="Previous music">‹</button><button type="button" id="st-mplay" class="st-mplay"></button><button type="button" id="st-mnext" aria-label="Next music">›</button></div></div>
     <div class="st-panel" id="st-panel"></div>
     <nav class="st-tools" id="st-tools"></nav>`;
   document.body.appendChild(el);
   stEl('#st-x').onclick=closeStudio;
-  $$('#st-fmt button',el).forEach(b=>b.onclick=()=>{st.fmt=b.dataset.f;if(st.fmt!=='reel'&&['motion','music'].includes(st.tool))st.tool='text';stRefresh();});
+  $$('#st-fmt button',el).forEach(b=>b.onclick=()=>{st.fmt=b.dataset.f;if(!stMoving()&&['motion','music'].includes(st.tool))st.tool='text';stRefresh();if(st.fmt!=='reel')toast((st.fmt==='story'?'Story':'Post')+': '+(stMoving()?'a moving video with music.':'a still picture.')+' Change it in Music.',3000);});
   stEl('#st-done').onclick=stDone;
-  stEl('#st-play').onclick=stPlayPreview;
+  stEl('#st-play').onclick=stPlayPreview;stEl('#st-pv').onclick=stPreviewFull;stEl('#st-pvtop').onclick=stPreviewFull;
+  stEl('#st-drawx').onclick=()=>{st.alive.drawing=false;stLasso=null;stPanel();stRedraw();};
   stEl('#st-mplay').onclick=()=>{if(stListening){stStopListen();stPanel();}else stListen();};
   stEl('#st-mprev').onclick=()=>stMusicStep(-1);stEl('#st-mnext').onclick=()=>stMusicStep(1);
   stBindDrag();
@@ -1161,15 +1185,17 @@ async function openStudio(){
 }
 function closeStudio(){stStopListen();stStopPreview();$('#studio')?.remove();document.body.classList.remove('st-open');renderLibrary();}
 async function stLoadVerse(){if(st.own)return;try{const p=await getPassage(st.ref);if(st.text!==p.text){st.emph=[];st.text=p.text;if((st.emode||'auto')==='auto')stAutoEmph();}st.text=p.text;}catch(e){st.text=st.text||'Connect to the internet to load this verse.';toast('Could not load '+st.ref);}}
-function stTools(){const t=[['presets','preset','Presets'],['verse','book','Verse'],['photos','image','Photos'],['text','text','Text'],['emph','emph','Emphasis'],
-  ['filter','filter','Filter'],['adjust','adjust','Adjust'],['edge','edge','Edge'],['effects','spark','Effects'],['alive','wave','Living']];
-  if(st.fmt==='reel')t.push(['motion','motion','Motion'],['music','music','Music']);return t;}
+function stMoving(){return !!st&&(st.fmt==='reel'||(st.fmt==='story'&&!st.storyStill)||(st.fmt==='post'&&!!st.postMove));}
+function stTools(){const mv=stMoving();
+  return [['presets','preset','Presets'],['verse','book','Verse'],['photos','image','Photos'],
+    ['music','music','Music'],...(mv?[['motion','motion','Motion']]:[]),
+    ['text','text','Text'],['emph','emph','Emphasis'],['filter','filter','Filter'],['adjust','adjust','Adjust'],['edge','edge','Edge'],['effects','spark','Effects'],['alive','wave','Living']];}
 function stRefresh(){
   $$('#st-fmt button').forEach(b=>b.classList.toggle('on',b.dataset.f===st.fmt));
   stEl('#st-tools').innerHTML=stTools().map(([k,i,l])=>`<button type="button" data-t="${k}" class="${st.tool===k?'on':''}">${ST_ICON[i]}<span>${l}</span></button>`).join('');
   $$('#st-tools button').forEach(b=>b.onclick=()=>{st.tool=b.dataset.t;stRefresh();});
-  stEl('#st-play').classList.toggle('hide',st.fmt!=='reel');
-  if(st.fmt!=='reel')stStopListen();stMbar();
+  stEl('#st-play').classList.add('hide');
+  if(!stMoving())stStopListen();stMbar();
   const hint=stEl('#st-hint');if(hint){hint.style.opacity=1;hint.textContent=st.tool==='emph'?'Tap words to make them stand out':st.tool==='edge'?'Drag up or down on the photo to set the depth':st.tool==='alive'?'Dashed lines show the moving areas':'Drag the words or the photo. Pinch to zoom.';}
   const on=stEl('#st-tools .on');if(on)on.scrollIntoView({inline:'nearest',block:'nearest'});
   stPanel();stRedraw();
@@ -1243,7 +1269,7 @@ function stPanel(){
     P.innerHTML=`<div class="st-row"><span class="st-note">Weather, time, seasons</span>${ST_ATMOS.map(fxChip).join('')}</div>
       <div class="st-row"><span class="st-note">Sparkle and nature</span>${ST_FX.map(fxChip).join('')}</div>
       ${sel?slider('fx-amt',([...ST_FX,...ST_ATMOS].find(x=>x[0]===sel.k)[1])+' strength',0.05,1,0.01,sel.amt,v=>Math.round(v*100)+'%'):''}
-      <p class="st-note" style="padding:2px 14px">Up to 4 at once. They move in reels. ${st.fx.length?'Tap an effect again to remove it.':''}</p>`;
+      <p class="st-note" style="padding:2px 14px;white-space:normal">Up to 4 at once. ${stMoving()?'They move live on the photo above, exactly as in the finished '+(st.fmt==='story'?'story':'reel')+'.':'A post is a still picture, so effects are frozen as you see them.'} ${st.fx.length?'Tap an effect again to remove it.':''}</p>`;
     $$('[data-fx]',P).forEach(b=>b.onclick=()=>{const k=b.dataset.fx,i=st.fx.findIndex(f=>f.k===k);
       if(i>=0){if(st.fxSel!==k){st.fxSel=k;}else{st.fx.splice(i,1);st.fxSel=st.fx.length?st.fx[st.fx.length-1].k:null;}}
       else{if(st.fx.length>=4)return toast('Up to 4 effects at once. Tap one to remove it.');st.fx.push({k,amt:0.6});st.fxSel=k;}
@@ -1251,22 +1277,35 @@ function stPanel(){
     if(sel)$('#fx-amt').oninput=e=>{sel.amt=+e.target.value;$('#fx-amt-v').textContent=Math.round(sel.amt*100)+'%';stRedrawFast();};
   }else if(T==='alive'){
     const A=st.alive, pc=v=>Math.round(v*100)+'%', R=A.regions||(A.regions=[]), sel=R[A.sel];
-    P.innerHTML=`<div class="st-row"><button type="button" class="st-chip ${A.drawing?'on2':'on'}" id="al-draw">${A.drawing?'✏️ Drawing... trace around it':'✏️ Draw around something'}</button><button type="button" class="st-chip" id="al-test">▶ Watch it move</button>${R.length?'<button type="button" class="st-chip" id="al-clear">Clear all</button>':''}</div>
-      ${R.length?`<div class="st-row"><span class="st-note">Moving parts</span>${R.map((r,i)=>`<span class="st-pchip"><button type="button" class="st-chip ${i===A.sel?'on':''}" data-ar="${i}">${i+1}. ${ST_ALIVE_TYPES.find(x=>x[0]===r.type)[1]}</button><button type="button" class="st-x" data-ardel="${i}" aria-label="Remove">✕</button></span>`).join('')}</div>`:''}
-      ${sel?`<div class="st-row"><span class="st-note">It is</span>${chipsHTML(ST_ALIVE_TYPES,sel.type,'atype')}</div>${slider('al-rspeed','Speed',0.2,2.5,0.05,sel.speed||1,v=>(+v).toFixed(1)+'x')}${slider('al-ramt','Strength',0.1,1,0.01,sel.amt??0.6,pc)}`:''}
-      <div class="st-row"><span class="st-note" style="white-space:normal">${A.drawing?'Trace a dotted line around the water, clouds, trees or anything you want to move. Lift your finger to finish.':'Tap Draw, then trace around an object on the photo. Or use the quick areas below.'}</span></div>
-      ${slider('al-speed','All speed',0.2,2.5,0.05,A.speed||1,v=>(+v).toFixed(1)+'x')}
-      ${slider('al-water','💧 Water from bottom',0,0.7,0.01,A.water,pc)}${slider('al-trees','🌳 Trees and sky from top',0,0.7,0.01,A.trees,pc)}`;
-    $('#al-draw').onclick=()=>{A.drawing=!A.drawing;if(A.drawing)toast('Trace around the object with your finger');stPanel();stRedrawFast();};
-    $('#al-test').onclick=stAliveDemo;
+    if(A.drawing){
+      P.innerHTML=`<div class="al-how"><div class="al-steps"><span class="al-step on">1 Trace</span><span class="al-step">2 Choose what it is</span><span class="al-step">3 Watch it move</span></div>
+        <p>Put your finger on the edge of the water, sky, trees or flag, and go all the way around it, like drawing a circle. Lift your finger to finish.</p>
+        <button type="button" class="st-chip" id="al-cancel">✕ Cancel</button></div>`;
+      $('#al-cancel').onclick=()=>{A.drawing=false;stLasso=null;stPanel();stRedraw();};
+    }else if(sel){
+      P.innerHTML=`<div class="al-how"><div class="al-steps"><span class="al-step done">1 Traced ✓</span><span class="al-step on">2 What is part ${A.sel+1}?</span><span class="al-step ${stMoving()?'on':''}">3 ${stMoving()?'Moving live above':'Moves in reels and stories'}</span></div></div>
+        <div class="al-grid">${ST_ALIVE_TYPES.map(([k,l])=>{const m=l.match(/^(\S+)\s(.*)$/);return `<button type="button" class="al-type ${sel.type===k?'on':''}" data-atype="${k}"><span>${m?m[1]:''}</span>${esc(m?m[2]:l)}</button>`;}).join('')}</div>
+        ${slider('al-rspeed','Speed',0.2,2.5,0.05,sel.speed||1,v=>(+v).toFixed(1)+'x')}${slider('al-ramt','Strength',0.1,1,0.01,sel.amt??0.6,pc)}
+        <div class="st-row">${R.map((r,k)=>`<button type="button" class="st-chip ${k===A.sel?'on':''}" data-ar="${k}">Part ${k+1}</button>`).join('')}
+          <button type="button" class="st-chip on2" id="al-draw">＋ Draw another</button><button type="button" class="st-chip" id="al-del">🗑 Remove part ${A.sel+1}</button><button type="button" class="st-chip" id="al-done">✓ Done</button></div>`;
+    }else{
+      P.innerHTML=`<div class="al-how"><p><b>Make part of your photo move:</b> water ripples, clouds drift, trees sway, a flag waves.</p>
+        <button type="button" class="al-big" id="al-draw">✏️ Draw around something</button></div>
+        ${R.length?`<div class="st-row"><span class="st-note">Moving parts</span>${R.map((r,k)=>`<button type="button" class="st-chip" data-ar="${k}">${k+1}. ${ST_ALIVE_TYPES.find(x=>x[0]===r.type)[1]}</button>`).join('')}<button type="button" class="st-chip" id="al-clear">Clear all</button></div>`:''}
+        <div class="st-row"><span class="st-note">Quick areas, no drawing</span></div>
+        ${slider('al-water','💧 Water from bottom',0,0.7,0.01,A.water,pc)}${slider('al-trees','🌳 Trees and sky from top',0,0.7,0.01,A.trees,pc)}
+        ${slider('al-speed','All speed',0.2,2.5,0.05,A.speed||1,v=>(+v).toFixed(1)+'x')}`;
+    }
+    const dr=$('#al-draw',P);if(dr)dr.onclick=()=>{A.drawing=true;A.sel=-1;stLasso=null;stPanel();stRedraw();};
     if($('#al-clear'))$('#al-clear').onclick=()=>{A.regions=[];A.sel=-1;stPanel();stRedrawFast();};
+    if($('#al-done'))$('#al-done').onclick=()=>{A.sel=-1;stPanel();stRedrawFast();};
+    if($('#al-del'))$('#al-del').onclick=()=>{R.splice(A.sel,1);A.sel=-1;stPanel();stRedrawFast();};
     $$('[data-ar]',P).forEach(b=>b.onclick=()=>{A.sel=+b.dataset.ar;stPanel();stRedrawFast();});
-    $$('[data-ardel]',P).forEach(b=>b.onclick=()=>{R.splice(+b.dataset.ardel,1);A.sel=R.length-1;stPanel();stRedrawFast();});
-    $$('[data-atype]',P).forEach(b=>b.onclick=()=>{sel.type=b.dataset.atype;stPanel();stAliveDemo();});
+    $$('[data-atype]',P).forEach(b=>b.onclick=()=>{sel.type=b.dataset.atype;stPanel();if(!stMoving())stAliveDemo();});
     if($('#al-rspeed'))$('#al-rspeed').oninput=e=>{sel.speed=+e.target.value;$('#al-rspeed-v').textContent=(+e.target.value).toFixed(1)+'x';};
     if($('#al-ramt'))$('#al-ramt').oninput=e=>{sel.amt=+e.target.value;$('#al-ramt-v').textContent=pc(sel.amt);};
-    $('#al-speed').oninput=e=>{A.speed=+e.target.value;$('#al-speed-v').textContent=(+e.target.value).toFixed(1)+'x';};
-    ['water','trees'].forEach(k=>{$('#al-'+k).oninput=e=>{A[k]=+e.target.value;$('#al-'+k+'-v').textContent=pc(A[k]);stRedrawFast();};});
+    if($('#al-speed'))$('#al-speed').oninput=e=>{A.speed=+e.target.value;$('#al-speed-v').textContent=(+e.target.value).toFixed(1)+'x';};
+    ['water','trees'].forEach(k=>{const el=$('#al-'+k);if(el)el.oninput=e=>{A[k]=+e.target.value;$('#al-'+k+'-v').textContent=pc(A[k]);stRedrawFast();};});
   }else if(T==='verse'){
     const wk=stWeek(), vt=st.vtab||'time', weekRefs=wk?(()=>{const l=ST_TOPICS[wk.topic],d=(new Date().getDay()+6)%7,si=['morning','afternoon','evening'].indexOf(st.slot);return [...l.slice((d*3+si)%l.length),...l.slice(0,(d*3+si)%l.length)];})():null;
     const refs=vt==='time'?(weekRefs||ST_SLOTS[st.slot].refs):vt==='topics'?ST_TOPICS[st.topic]||[]:vt==='week'?[]:ST_BOOKS[st.book]||[];
@@ -1358,22 +1397,26 @@ function stPanel(){
     $('#mo-amt').oninput=e=>{st.motionAmt=+e.target.value;$('#mo-amt-v').textContent=(+e.target.value).toFixed(1)+'x';};
     $('#mo-fx').oninput=e=>{st.fxSpeed=+e.target.value;$('#mo-fx-v').textContent=(+e.target.value).toFixed(1)+'x';};
     $('#mo-col').onclick=()=>{st.autoColor=!st.autoColor;stPanel();};
-    $('#mo-play').onclick=stPlayPreview;
+    $('#mo-play').onclick=stPreviewFull;
     $$('[data-anim]',P).forEach(b=>b.onclick=()=>{st.anim=b.dataset.anim;stRefresh();stPlayPreview();});
     $$('[data-pm]',P).forEach(b=>b.onclick=()=>{st.pmove=b.dataset.pm;stPanel();stPlayPreview();});
   }else if(T==='music'){
     const cus=st.custom||{layers:['piano','pad'],key:0,bpm:62,prog:0};
-    P.innerHTML=`<div class="st-row">${chipsHTML(ST_MUSIC.map(([k])=>[k,k]),st.music,'mus')}</div>
-      <div class="st-row"><button type="button" class="st-chip ${stListening?'on2':''}" id="st-listen">${stListening?'■ Stop music':'🎧 Listen while editing'}</button><button type="button" class="st-chip" id="st-watch">▶ Watch the reel</button><span class="st-sep"></span><button type="button" class="st-chip on" id="st-dice">🎲 Surprise me</button><button type="button" class="st-chip ${st.music==='Custom'?'on2':''}" id="st-own">Build your own</button><span class="st-note">The music ends with the verse.</span></div>
+    const fnm=st.fmt==='story'?'story':'post';
+    if(!stMoving()){P.innerHTML=`<div class="al-how"><p><b>This ${fnm} is a still picture</b>, so it has no music or animation.</p><button type="button" class="al-big" id="st-svid">🎬 Make it a moving ${fnm} with music</button></div>`;
+      $('#st-svid').onclick=()=>{if(st.fmt==='story')st.storyStill=false;else st.postMove=true;stRefresh();stListen();};return;}
+    P.innerHTML=`${st.fmt!=='reel'?`<div class="st-row"><span class="st-note">${st.fmt==='story'?'Story':'Post'} as</span><button type="button" class="st-chip on" >🎬 Video with music</button><button type="button" class="st-chip" id="st-sstill">🖼 Still picture</button></div>`:''}<div class="st-row">${chipsHTML(ST_MUSIC.map(([k])=>[k,k]),st.music,'mus')}</div>
+      <div class="st-row"><button type="button" class="st-chip ${stListening?'on2':''}" id="st-listen">${stListening?'■ Stop music':'🎧 Listen while editing'}</button><button type="button" class="st-chip" id="st-watch">▶ Preview with music</button><span class="st-sep"></span><button type="button" class="st-chip on" id="st-dice">🎲 Surprise me</button><button type="button" class="st-chip ${st.music==='Custom'?'on2':''}" id="st-own">Build your own</button><span class="st-note">The music ends with the verse.</span></div>
       <div class="st-row ${st.music==='Custom'?'':'hide'}" id="st-mix">${ST_LAYERS.map(([k,l])=>`<button type="button" class="st-chip ${cus.layers.includes(k)?'on2':''}" data-lay="${k}">${l}</button>`).join('')}
         <span class="st-sep"></span>${chipsHTML([['54','Very slow'],['62','Slow'],['72','Flowing']],String(cus.bpm),'bpm')}</div>`;
+    if($('#st-sstill'))$('#st-sstill').onclick=()=>{if(st.fmt==='story')st.storyStill=true;else st.postMove=false;st.tool='music';stStopListen();stRefresh();};
     $$('[data-mus]',P).forEach(b=>b.onclick=()=>{st.music=b.dataset.mus;stPanel();stListen();});
     $('#st-dice').onclick=()=>{const r=Math.random,lay=ST_LAYERS.map(x=>x[0]).filter(()=>r()<0.35);if(!lay.some(x=>['piano','pad','strings','voices','guitar','bells'].includes(x)))lay.push(['piano','pad','strings','guitar'][Math.floor(r()*4)]);
       st.custom={layers:lay,key:Math.floor(r()*12),bpm:[54,58,62,66,72][Math.floor(r()*5)],prog:Math.floor(r()*ST_PROGS.length)};st.seed=Math.floor(r()*9999)+1;st.music='Custom';
       toast('New mix: '+lay.map(k=>ST_LAYERS.find(x=>x[0]===k)[1]).join(', '));stPanel();stListen();};
     $('#st-own').onclick=()=>{st.custom=st.custom||{...cus};st.music='Custom';stPanel();};
     $('#st-listen').onclick=()=>{if(stListening){stStopListen();stPanel();}else stListen();};
-    $('#st-watch').onclick=()=>{stStopListen();stPlayPreview();};
+    $('#st-watch').onclick=()=>{stStopListen();stPreviewFull();};
     $$('[data-lay]',P).forEach(b=>b.onclick=()=>{const c=st.custom||(st.custom={...cus,layers:[...cus.layers]});const k=b.dataset.lay;c.layers=c.layers.includes(k)?c.layers.filter(x=>x!==k):[...c.layers,k];st.music='Custom';stPanel();stListen();});
     $$('[data-bpm]',P).forEach(b=>b.onclick=()=>{const c=st.custom||(st.custom={...cus});c.bpm=+b.dataset.bpm;st.music='Custom';stPanel();stListen();});
   }
@@ -1387,13 +1430,55 @@ async function stRedraw(fontChanged){
   const c=cv.getContext('2d');c.setTransform(sc,0,0,sc,0,0);
   const L=stLayout(c,W,H),TL=stTimeline(L);stLast={L,TL,W,H};
   stFrame(c,W,H,Infinity,L,TL);stOverlay(c,W,H);
+  stLiveMaybe();
+}
+function stLiveWanted(){return !!st&&stMoving()&&['effects','alive','edge','filter','adjust'].includes(st.tool)&&!st.alive.drawing&&!$('#st-full');}
+function stLiveMaybe(){const tag=$('#st-livetag');if(stLiveWanted()){if(!stPrev)stLive();}else if(tag)tag.classList.add('hide');}
+function stLive(){ // the photo, its moving parts and the effects keep moving while you edit; the words stay finished
+  if(!stLast)return;stStopPreview();const run={stop:false,live:true};stPrev=run;const cv=stEl('#st-cv');if(!cv)return;const c=cv.getContext('2d'),p0=performance.now();
+  const tag=$('#st-livetag');if(tag)tag.classList.remove('hide');
+  const loop=()=>{if(run.stop||!stLast||!stLiveWanted()){if(tag)tag.classList.add('hide');if(stPrev===run)stPrev=null;return;}
+    const t=2+((performance.now()-p0)/1000)%12,{W,H,L,TL}=stLast,i=Math.min(stRes.length-1,st.cur||0);
+    c.fillStyle='#000';c.fillRect(0,0,W,H);stDrawPhoto(c,W,H,stRes[i],0.5,i,st.fit,t);
+    const f=(ST_FILTERS.find(x=>x[0]===st.filter)||ST_FILTERS[0])[1],g=c.createRadialGradient(W/2,H/2,Math.min(W,H)*0.3,W/2,H/2,Math.max(W,H)*0.75);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(0,0,0,${0.14+(f.v||0)})`);c.fillStyle=g;c.fillRect(0,0,W,H);
+    stEdge(c,W,H);stFx(c,W,H,t);stDrawWords(c,W,H,L,Infinity,TL);stBrand(c,W,H);stOverlay(c,W,H);
+    requestAnimationFrame(loop);};
+  requestAnimationFrame(loop);
+}
+function stPvBtn(){const b=$('#st-pv');if(b)b.textContent=stMoving()?'▶ Preview with music':'👁 Preview picture';}
+/* Full preview: see the finished post, story or reel exactly as it will be shared, with the music */
+async function stPreviewFull(){
+  if(!stLast)return;stStopListen();stStopPreview();if(stMoving())stUnlock();
+  const old=$('#st-full');if(old)old.remove();
+  const el=document.createElement('div');el.className='st-full';el.id='st-full';
+  el.innerHTML=`<div class="st-fullstage"><canvas id="st-fcv" aria-label="Preview"></canvas><div class="st-fbar"><span id="st-fprog"></span></div></div>
+    <div class="st-fctl"><button type="button" class="st-chip" id="st-fback">✎ Keep editing</button>${stMoving()?'<button type="button" class="st-chip" id="st-fagain">↺ Play again</button>':''}<button type="button" class="st-done" id="st-fok">✓ Looks good, finish</button></div>
+    <p class="st-note" style="text-align:center;padding:0 12px 6px">${stMoving()?'This is exactly how your '+(st.fmt==='story'?'story':'reel')+' will play, with '+esc(st.music==='Custom'?'your mix':st.music)+'.':'This is exactly how your picture will look.'}</p>`;
+  $('#studio').appendChild(el);
+  const [W,H]=ST_SIZES[st.fmt],cv=$('#st-fcv'),sc=0.5;cv.width=W*sc;cv.height=H*sc;const c=cv.getContext('2d');c.setTransform(sc,0,0,sc,0,0);
+  await stPrepare();const L=stLayout(c,W,H),TL=stTimeline(L);let run=null;
+  const stopRun=()=>{if(run){run.stop=true;try{run.src&&run.src.stop();}catch(e){}run=null;}};
+  const again=$('#st-fagain');
+  const close=()=>{stopRun();el.remove();stRefresh();};
+  $('#st-fback').onclick=close;$('#st-fok').onclick=()=>{stopRun();el.remove();stDone();};
+  if(!stMoving()){stFrame(c,W,H,Infinity,L,TL);$('.st-fbar',el).classList.add('hide');return;}
+  const play=async()=>{stopRun();const r={stop:false};run=r;stFrame(c,W,H,0,L,TL);
+    let buf=null;try{buf=await stMusic(TL.D,TL.vEnd);}catch(e){}if(r.stop)return;
+    if(buf)r.src=await stPlayBuf(buf,'P'+stMusicKey(TL.D,TL.vEnd));if(r.stop){r.src&&r.src.stop();return;}
+    const p0=performance.now();
+    const loop=()=>{if(r.stop)return;const t=r.src&&r.src.time()>0?r.src.time():(performance.now()-p0)/1000;stFrame(c,W,H,Math.min(t,TL.D),L,TL);const pr=$('#st-fprog');if(pr)pr.style.width=Math.min(100,t/TL.D*100)+'%';
+      if(t<TL.D)requestAnimationFrame(loop);else{if(run===r)run=null;}};requestAnimationFrame(loop);};
+  if(again)again.onclick=()=>{stUnlock();play();};
+  play();
 }
 function stRedrawFast(){if(!stLast)return;if(stDragRaf)return;stDragRaf=requestAnimationFrame(()=>{stDragRaf=0;const cv=stEl('#st-cv');if(!cv)return;const c=cv.getContext('2d');const {W,H}=stLast;const L=stLayout(c,W,H);stLast.L=L;stLast.TL=stTimeline(L);stFrame(c,W,H,Infinity,L,stLast.TL);stOverlay(c,W,H);});}
 function stOverlay(c,W,H){ // guides that only show while editing
-  if(st.tool==='alive'){const A=st.alive;c.save();c.setLineDash([14,10]);c.lineWidth=5;
+  {const db=$('#st-drawban');if(db)db.classList.toggle('hide',!(st.tool==='alive'&&st.alive.drawing));}
+  if(st.tool==='alive'){const A=st.alive;c.save();if(A.drawing){c.fillStyle='rgba(0,0,0,0.25)';c.fillRect(0,0,W,H);}c.setLineDash([14,10]);c.lineWidth=5;
     (A.regions||[]).forEach((r,i)=>{c.strokeStyle=i===A.sel?'#F2D07A':'rgba(255,255,255,0.85)';c.fillStyle=i===A.sel?'rgba(242,208,122,0.14)':'rgba(255,255,255,0.08)';c.beginPath();r.pts.forEach(([x,y],j)=>j?c.lineTo(x*W,y*H):c.moveTo(x*W,y*H));c.closePath();c.fill();c.stroke();
       const cx=r.pts.reduce((a,p)=>a+p[0],0)/r.pts.length*W,cy=r.pts.reduce((a,p)=>a+p[1],0)/r.pts.length*H;c.setLineDash([]);c.fillStyle='rgba(0,0,0,0.6)';c.beginPath();c.arc(cx,cy,26,0,7);c.fill();c.fillStyle='#fff';c.font='700 28px Inter';c.textAlign='center';c.textBaseline='middle';c.fillText(i+1,cx,cy+1);c.setLineDash([14,10]);});
-    if(stLasso&&stLasso.length>1){c.strokeStyle='#F2D07A';c.beginPath();stLasso.forEach(([x,y],j)=>j?c.lineTo(x*W,y*H):c.moveTo(x*W,y*H));c.stroke();}
+    if(stLasso&&stLasso.length>1){c.setLineDash([]);c.lineWidth=9;c.lineJoin='round';c.lineCap='round';c.fillStyle='rgba(242,208,122,0.22)';c.beginPath();stLasso.forEach(([x,y],j)=>j?c.lineTo(x*W,y*H):c.moveTo(x*W,y*H));c.closePath();c.fill();c.strokeStyle='#F2D07A';c.beginPath();stLasso.forEach(([x,y],j)=>j?c.lineTo(x*W,y*H):c.moveTo(x*W,y*H));c.stroke();
+      c.setLineDash([10,10]);c.lineWidth=4;c.strokeStyle='rgba(255,255,255,0.8)';const a0=stLasso[0],a1=stLasso[stLasso.length-1];c.beginPath();c.moveTo(a1[0]*W,a1[1]*H);c.lineTo(a0[0]*W,a0[1]*H);c.stroke();c.setLineDash([]);c.fillStyle='#F2D07A';c.beginPath();c.arc(a0[0]*W,a0[1]*H,16,0,7);c.fill();}
     c.setLineDash([18,12]);c.lineWidth=4;
     if(A.water){c.strokeStyle='#7FD3FF';c.beginPath();c.moveTo(0,H*(1-A.water));c.lineTo(W,H*(1-A.water));c.stroke();c.fillStyle='rgba(127,211,255,0.12)';c.fillRect(0,H*(1-A.water),W,H*A.water);}
     if(A.trees){c.strokeStyle='#9BE7A0';c.beginPath();c.moveTo(0,H*A.trees);c.lineTo(W,H*A.trees);c.stroke();c.fillStyle='rgba(155,231,160,0.12)';c.fillRect(0,0,W,H*A.trees);}
@@ -1436,46 +1521,67 @@ function stBindDrag(){
     stRedrawFast();});
   const end=e=>{pts.delete(e.pointerId);if(!g)return;
     if(g.mode==='lasso'){const A=st.alive;if(stLasso&&stLasso.length>=6){const r={pts:stLasso,type:stGuessType(stLasso),speed:1,amt:0.6};A.regions.push(r);A.sel=A.regions.length-1;A.drawing=false;
-        toast('Moving part '+A.regions.length+' added. Pick what it is: water, clouds, trees...',3500);}else toast('Trace all the way around the object');
-      stLasso=null;g=null;stPanel();stRedrawFast();return;}
+        toast('Part '+A.regions.length+' added. Now tap what it is.',3000);}else toast('Go all the way around it, then lift your finger');
+      stLasso=null;g=null;stPanel();stRedraw();return;}
     if(g.mode==='text'&&!g.moved&&st.tool==='emph'){ // tap a word to make it stand out
       const P=g.P;let hit=null;stLast.L.lines.forEach(li=>li.words.forEach(w=>{const b=w.box;if(P.x>=b.x&&P.x<=b.x+b.w&&P.y>=b.y&&P.y<=b.y+b.h)hit=w;}));
       if(hit){if(st.emode!=='manual')st.emode='manual';const s2=new Set(st.emode==='none'?[]:(st.emph||[]));s2.has(hit.i)?s2.delete(hit.i):s2.add(hit.i);st.emph=[...s2].sort((a,b)=>a-b);stPanel();stRedrawFast();}}
     if(g.moved&&['text','edge','photos'].includes(st.tool))stPanel();
-    if(pts.size===0)g=null;};
+    if(pts.size===0){g=null;setTimeout(stLiveMaybe,60);}};
   cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
 }
 let stDragRaf=0, stPrev=null;
+// iPhones mute Web Audio when the silent switch is on, so listening and previews play through an <audio> player.
+function stWav(buf){const ch=Math.min(2,buf.numberOfChannels),sr=buf.sampleRate,n=buf.length,dv=new DataView(new ArrayBuffer(44+n*ch*2));
+  const ws=(o,t)=>{for(let i=0;i<t.length;i++)dv.setUint8(o+i,t.charCodeAt(i));};ws(0,'RIFF');dv.setUint32(4,36+n*ch*2,true);ws(8,'WAVE');ws(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,ch,true);
+  dv.setUint32(24,sr,true);dv.setUint32(28,sr*ch*2,true);dv.setUint16(32,ch*2,true);dv.setUint16(34,16,true);ws(36,'data');dv.setUint32(40,n*ch*2,true);
+  const d=[];for(let c=0;c<ch;c++)d.push(buf.getChannelData(c));let o=44;for(let i=0;i<n;i++)for(let c=0;c<ch;c++){const v=Math.max(-1,Math.min(1,d[c][i]));dv.setInt16(o,v<0?v*0x8000:v*0x7FFF,true);o+=2;}
+  return new Blob([dv],{type:'audio/wav'});}
+const ST_SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+function stPlayer(){ // one shared player, unlocked by the tap so it may play a moment later
+  try{if(navigator.audioSession)navigator.audioSession.type='playback';}catch(e){}
+  if(!window._stAudio){const a=document.createElement('audio');a.setAttribute('playsinline','');a.preload='auto';window._stAudio=a;}
+  return window._stAudio;}
+function stUnlock(){const a=stPlayer();if(!a._unlocked){try{a.src=ST_SILENT;const p=a.play();if(p&&p.catch)p.catch(()=>{});a._unlocked=true;}catch(e){}}}
+const stWavCache={};
+async function stPlayBuf(buf,key,onEnd){ // returns {stop(), time()}
+  const a=stPlayer();a.onended=null;try{a.pause();}catch(e){}
+  let url=stWavCache[key];if(!url){if(Object.keys(stWavCache).length>12){Object.values(stWavCache).forEach(u=>URL.revokeObjectURL(u));for(const k in stWavCache)delete stWavCache[k];}url=stWavCache[key]=URL.createObjectURL(stWav(buf));}
+  a.src=url;a.currentTime=0;a.volume=1;let stopped=false;
+  a.onended=()=>{if(!stopped&&onEnd)onEnd();};
+  try{await a.play();}catch(e){toast('Tap the music button again to hear it',3000);}
+  return {stop(){stopped=true;a.onended=null;try{a.pause();}catch(e){}},time(){return a.currentTime;}};}
+function stMusicKey(D,vEnd){return JSON.stringify([stMusicSpec(),st.seed||1,Math.round(D*10),Math.round(vEnd*10)]);}
 function stAudioCtx(){if(!window._stAC)window._stAC=new (window.AudioContext||window.webkitAudioContext)();if(window._stAC.state==='suspended')window._stAC.resume();return window._stAC;}
 async function stPlayPreview(){
-  if(st.fmt!=='reel'||!stLast) return; stStopPreview();
-  const ac=stAudioCtx(), btn=stEl('#st-play'); btn.classList.add('hide');
+  if(!stMoving()||!stLast) return; stStopPreview();
+  stUnlock();const btn=stEl('#st-play'); btn.classList.add('hide');
   const {W,H}=stLast, cv=stEl('#st-cv'), c=cv.getContext('2d'); const L=stLayout(c,W,H),TL=stTimeline(L);
   let buf=null; try{buf=await stMusic(TL.D,TL.vEnd);}catch(e){console.warn(e);}
   const run={stop:false};stPrev=run; let src=null;
-  if(buf){src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);src.start();run.src=src;}
-  const t0=ac.currentTime, p0=performance.now();
-  const loop=()=>{if(run.stop)return;const t=buf?ac.currentTime-t0:(performance.now()-p0)/1000;stFrame(c,W,H,Math.min(t,TL.D),L,TL);
+  if(run.stop)return;if(buf){src=await stPlayBuf(buf,'P'+stMusicKey(TL.D,TL.vEnd));run.src=src;}
+  const p0=performance.now();
+  const loop=()=>{if(run.stop)return;const t=src&&src.time()>0?src.time():(performance.now()-p0)/1000;stFrame(c,W,H,Math.min(t,TL.D),L,TL);
     if(t<TL.D)requestAnimationFrame(loop);else{stPrev=null;btn.classList.remove('hide');setTimeout(()=>{if(!stPrev)stFrame(c,W,H,Infinity,L,TL);},700);}};
   requestAnimationFrame(loop);
 }
 // Hear a music choice straight away: a 15 second sample that ends on its final chord, like the reel
 let stListening=null;
 async function stListen(again){
-  stStopListen();stStopPreview();const ac=stAudioCtx();const tok={};stListening=tok;
+  stStopListen();stStopPreview();stUnlock();const tok={};stListening=tok;
   if(!stMusicSpec().layers.length){stListening=null;toast('No music chosen');stPanel();stMbar();return;}
   if(!again){toast('Playing: '+(st.music==='Custom'?'your mix':st.music)+'. It keeps playing while you edit.',2600);stPanel();}stMbar();
   let buf=null;try{buf=await stMusic(15,11);}catch(e){console.warn(e);}
   if(stListening!==tok||!buf){if(stListening===tok){stListening=null;stPanel();}return;}
-  const src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);src.start();tok.src=src;
-  src.onended=()=>{if(stListening===tok){stListening=null;stListen(true);}};
+  tok.src=await stPlayBuf(buf,'L'+stMusicKey(15,11),()=>{if(stListening===tok){stListening=null;stListen(true);}});
+  if(stListening!==tok){tok.src.stop();return;}
   stMbar();
 }
 function stStopListen(){if(stListening){const l=stListening;stListening=null;try{l.src&&l.src.stop();}catch(e){}}stMbar();}
-function stMbar(){const b=$('#st-mbar');if(!b||!st)return;b.classList.toggle('hide',st.fmt!=='reel');const nm=st.music==='Custom'?'My mix':st.music;
+function stMbar(){const b=$('#st-mbar');if(!b||!st)return;b.classList.toggle('hide',!stMoving());const nm=st.music==='Custom'?'My mix':st.music;
   $('#st-mplay').innerHTML=(stListening?'<b>■</b>':'<b>▶</b>')+' ♪ '+esc(nm);$('#st-mplay').setAttribute('aria-label',(stListening?'Stop ':'Play ')+nm);b.classList.toggle('on',!!stListening);}
 function stMusicStep(d){const names=ST_MUSIC.map(m=>m[0]);let i=names.indexOf(st.music);i=i<0?0:mod(i+d,names.length);st.music=names[i];if(st.tool==='music')stPanel();stRedrawFast&&stRedrawFast();stListen();}
-function stStopPreview(){if(stPrev){stPrev.stop=true;try{stPrev.src&&stPrev.src.stop();}catch(e){}stPrev=null;const b=$('#st-play');if(b&&st.fmt==='reel')b.classList.remove('hide');}}
+function stStopPreview(){if(stPrev){stPrev.stop=true;try{stPrev.src&&stPrev.src.stop();}catch(e){}stPrev=null;}stPvBtn();}
 
 /* ---------- finish: render, then share ---------- */
 /* ---------- SEO: searchable words and the strongest hashtags for each app ---------- */
@@ -1526,15 +1632,15 @@ function stCaption(app){
   if(app==='tags') return seo.instagram.join(' ');
   return `${S.greet} ${S.emoji}\n\n${verse}\n\n${wkLine}${S.q} Tell us below 👇\n\n${seo.keywords}.${B.ig?' '+B.ig:''}\n\n${seo.instagram.join(' ')}`;
 }
-async function stRenderStill(){
-  const [W,H]=ST_SIZES[st.fmt], cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+async function stRenderStill(fmt){
+  const [W,H]=ST_SIZES[fmt||st.fmt], cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
   await stPrepare();const L=stLayout(c,W,H),TL=stTimeline(L);stFrame(c,W,H,Infinity,L,TL);
   return new Promise(r=>cv.toBlob(b=>r(b),'image/jpeg',0.92));
 }
 function stPickMime(){const list=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
   for(const m of list){try{if(window.MediaRecorder&&MediaRecorder.isTypeSupported(m))return m;}catch(e){}}return '';}
 async function stRecordReel(onProgress){
-  const [W,H]=ST_SIZES.reel, cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const [W,H]=ST_SIZES[st.fmt], cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
   await stPrepare();const L=stLayout(c,W,H),TL=stTimeline(L);
   const ac=stAudioCtx();let buf=null;try{buf=await stMusic(TL.D,TL.vEnd);}catch(e){console.warn(e);}
   if(!cv.captureStream||!window.MediaRecorder) throw new Error('This browser cannot save videos. Please use Safari on iPhone or an up to date Chrome.');
@@ -1552,11 +1658,11 @@ async function stRecordReel(onProgress){
   return {blob:new Blob(chunks,{type}),ext:type.includes('mp4')?'mp4':'webm'};
 }
 async function stDone(){
-  stStopListen();stStopPreview();stAudioCtx(); // unlock sound on iPhone while we still have the tap
+  stStopListen();stStopPreview();stAudioCtx();stUnlock(); // unlock sound on iPhone while we still have the tap
   const P=stEl('#st-panel'),btn=stEl('#st-done');btn.disabled=true;
   let out;
   try{
-    if(st.fmt==='reel'){
+    if(stMoving()){
       stEl('#st-tools').classList.add('hide');P.innerHTML=`<div class="st-making"><b>Making your reel...</b><div class="st-bar"><span id="st-prog"></span></div><p class="st-note">Keep this screen open. It takes as long as the reel.</p></div>`;
       const r=await stRecordReel(p=>{const e=$('#st-prog');if(e)e.style.width=Math.round(p*100)+'%';});
       out={blob:r.blob,name:`pic2reel-${st.slot}-${ymd()}.${r.ext}`,video:true,webm:r.ext==='webm'};
@@ -1574,7 +1680,9 @@ function stShareScreen(out){
     <div class="sh-body">
       ${out.webm?'<p class="st-note" style="color:#FFD58A">This browser saved a WebM video. Instagram prefers MP4: on iPhone use Safari, on Android use an up to date Chrome.</p>':''}
       <div class="sh-grid">${apps.map(([k,l,c])=>`<button type="button" class="sh-app" data-app="${k}"><span style="background:${c}">${SH_LOGO[k]}</span>${l}</button>`).join('')}
-        <button type="button" class="sh-app" data-app="save"><span style="background:#1F5F5B">${ic('download',22)}</span>Save to Photos</button></div>
+        <button type="button" class="sh-app" data-app="save"><span style="background:#1F5F5B">${ic('download',22)}</span>Save to Photos</button>
+        ${out.video?`<button type="button" class="sh-app" data-pic="${st.fmt}"><span style="background:#6B4BA8">${ic('image',22)}</span>As a picture</button>`:''}
+        ${st.fmt!=='post'?`<button type="button" class="sh-app" data-pic="post"><span style="background:#C2410C">${ic('image',22)}</span>Post 3:4 picture</button>`:''}</div>
       <div class="sh-capbox"><div class="st-row" style="padding:0" id="sh-tabs">${[['instagram','Instagram'],['tiktok','TikTok'],['youtube','YouTube Shorts'],['whatsapp','WhatsApp']].map(([k,l])=>`<button type="button" class="st-chip ${k==='instagram'?'on':''}" data-ct="${k}">${l}</button>`).join('')}</div>
         <div id="sh-yt" class="hide"><label class="st-note">Title (max 100)</label><div class="sh-cap"><input type="text" class="st-in" id="sh-title" maxlength="100" value="${esc(caps.ytitle)}"><button type="button" class="st-chip on" id="sh-copyt">Copy title</button></div><label class="st-note">Description</label></div>
         <div class="sh-cap"><textarea id="sh-cap" aria-label="Caption">${esc(caps.instagram)}</textarea><button type="button" class="st-chip on" id="sh-copy">Copy</button></div></div>
@@ -1600,6 +1708,11 @@ function stShareScreen(out){
   $('#sh-pok').onclick=psave;$('#sh-pin').onkeydown=e=>{if(e.key==='Enter')psave();};
   $('#sh-back').onclick=()=>{el.remove();URL.revokeObjectURL(url);stRefresh();};
   $('#sh-new').onclick=()=>{el.remove();st.photos=[];st.pos={preset:'middle',cx:0.5,cy:0.47,align:'center'};st.tool='photos';stRefresh();};
+  $$('[data-pic]',el).forEach(b=>b.onclick=async()=>{const f=b.dataset.pic;toast('Making your picture...');
+    try{const blob=await stRenderStill(f),nm=`pic2reel-${st.slot}-${f}-${ymd()}.jpg`,pf=new File([blob],nm,{type:'image/jpeg'});await copy();
+      try{if(navigator.canShare&&navigator.canShare({files:[pf]})){await navigator.share({files:[pf]});return;}}catch(e){if(e.name==='AbortError')return;}
+      const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Picture saved. The caption is copied too.',4000);}
+    catch(e){toast('Could not make the picture');}});
   $$('[data-app]',el).forEach(b=>b.onclick=async()=>{
     const app=b.dataset.app;
     if(['instagram','tiktok','youtube','whatsapp'].includes(app)&&app!==capTab)showTab(app);
