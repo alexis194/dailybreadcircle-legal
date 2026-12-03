@@ -575,6 +575,7 @@ const BADGES = [7,30,100];
    ========================================================= */
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => Array.from(el.querySelectorAll(s));
+const CONTACT_EMAIL='alexissimbayobewe1@gmail.com';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mod = (n, m) => ((n % m) + m) % m;
 function ymd(d=new Date()){const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());}
@@ -1090,6 +1091,7 @@ function viewSignIn(mode){
       <button class="btn pri block" type="button" id="si-go">${up?'Create my account':'Sign in'}</button>
       ${up?'<p class="small muted">You can start right away. You stay signed in on this phone.</p>':'<button class="btn small" type="button" id="si-forgot" style="align-self:center;border-color:transparent">Forgot password?</button>'}
       <p class="small muted center">Free forever. Scripture is never behind a payment.</p>
+      <p class="small muted center">Questions? <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
     </div>
   </div>`;
   $('#si-up').onclick=()=>viewSignIn('signup'); $('#si-in').onclick=()=>viewSignIn('signin');
@@ -2348,6 +2350,10 @@ async function viewMe(box){
    ${isMod?`<div class="section"><h2>Scene gallery</h2><div class="card stack" id="m-scenes"><div class="skeleton" style="height:60px"></div></div></div>`:''}
    ${isMod?`<div class="section"><h2>Moderator tools</h2><div class="stack" id="m-mod"><div class="skeleton" style="height:80px"></div></div></div>`:''}
    ${isAdmin?`<div class="section"><h2>Admin</h2><div class="card stack"><label class="field">Find a member<div class="row"><input type="text" id="a-q" placeholder="Name"><button class="btn small" type="button" id="a-go">Search</button></div></label><div id="a-res"></div></div></div>`:''}
+   <div class="section"><h2>Help and contact</h2><div class="card stack" style="gap:8px">
+     <p class="small">Questions, a problem, or something you saw that should not be here? Write to us and we answer as soon as we can.</p>
+     <a class="btn block" href="mailto:${CONTACT_EMAIL}?subject=Daily%20Bread%20Circle">${esc(CONTACT_EMAIL)}</a>
+     <p class="small muted">To report a post or a member, tap Report on it. A moderator looks at every report.</p></div></div>
    <div class="section stack">
      ${DEMO?'':'<button class="btn block" type="button" id="m-pw">Change password</button><button class="btn block" type="button" id="m-out">Sign out</button>'}
      <button class="btn danger block" type="button" id="m-del">Delete my account</button>
