@@ -1,0 +1,14 @@
+{
+  "name": "Daily Bread Circle",
+  "short_name": "Daily Bread",
+  "description": "Read the Bible, learn every day, and share verse cards with your photo and name.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#1F5F5B",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}
+  ]
+}
