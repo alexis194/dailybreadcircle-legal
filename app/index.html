@@ -260,6 +260,8 @@ main{padding-bottom:130px}
 .g-multi{position:sticky;bottom:0;margin-top:12px;z-index:2}
 body.st-open .sheet-bg{z-index:95}
 .toast{z-index:120!important}
+.st-up{position:relative;flex:0 0 auto;width:64px;height:80px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.15);padding:0;background:#222;cursor:pointer}
+.st-up img{width:100%;height:100%;object-fit:contain}.st-up span{position:absolute;right:3px;bottom:3px;width:22px;height:22px;border-radius:50%;background:#E2B93B;color:#111;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
 .hero2{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 20px;color:#FBF7EF;background:radial-gradient(600px 300px at 100% 0%,rgba(242,208,122,.28),transparent 60%),linear-gradient(150deg,#2A7A74 0%,#1F5F5B 40%,#0F3533 100%);box-shadow:var(--shadow2)}
 .hero2::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:18px solid rgba(242,208,122,.12)}
 .hero2-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
@@ -1494,7 +1496,6 @@ async function viewMoment(box){
       <div class="card stack" style="margin-top:14px;gap:10px"><span style="font-weight:600">Where should the verse go?</span>
         <div class="seg three" id="m-pos">${[['top','Top'],['middle','Middle'],['bottom','Bottom']].map(([k,l])=>`<button type="button" data-k="${k}" class="${m.pos===k?'on':''}">${l}</button>`).join('')}</div>
         <div class="seg" id="m-size"><button type="button" data-s="0" class="${!m.story?'on':''}">Post (4:5)</button><button type="button" data-s="1" class="${m.story?'on':''}">Status (9:16)</button></div>
-        <label class="field">Say where or when (optional)<input type="text" id="m-note" maxlength="50" value="${esc(m.note)}" placeholder="e.g. Sunrise in Musanze"></label>
       </div>
       <div class="stack" style="margin-top:16px">
         <button class="btn pri block" type="button" id="m-share">${ic('share')}Share the moment</button>
@@ -1503,7 +1504,7 @@ async function viewMoment(box){
       </div>`;
     const draw=async()=>{const cv=$('#c-cv');if(!cv)return;let p;try{p=await getPassage(m.ref);}catch(e){p={text:'Connect to the internet to load this verse.'};}
       if(hasBlocked(m.note))return toast('Please keep words kind and clean');
-      await drawCard(cv,{theme:'plain-cream',story:m.story,layout:'none',bgSrc:m.photo,credit:creditFor(m.photo),momentPos:m.pos,type:'verse',label:'This moment',text:p.text,ref:m.ref,name:state.me.display_name,sub:m.note.trim()||'Sharing this moment with God\'s Word'});};
+      await drawCard(cv,{clean:true,theme:'plain-cream',story:m.story,layout:'none',bgSrc:m.photo,credit:creditFor(m.photo),momentPos:m.pos,type:'verse',label:'This moment',text:p.text,ref:m.ref,name:state.me.display_name,sub:m.note.trim()||'Sharing this moment with God\'s Word'});};
     let t;const soon=()=>{clearTimeout(t);t=setTimeout(draw,250);};
     $$('#m-chips .chip').forEach(b=>b.onclick=()=>{m.ref=b.dataset.r;$('#m-ref').value=m.ref;$$('#m-chips .chip').forEach(x=>x.classList.toggle('on',x.dataset.r===m.ref));draw();});
     const useRef=()=>{const v=$('#m-ref').value.trim();if(!parseRef(v))return toast('Type a verse like Psalm 23:1');m.ref=v;$$('#m-chips .chip').forEach(x=>x.classList.toggle('on',x.dataset.r===m.ref));draw();};
@@ -1511,7 +1512,6 @@ async function viewMoment(box){
     $('#m-learn').onclick=()=>openVerse(m.ref);
     $$('#m-pos button').forEach(b=>b.onclick=()=>{m.pos=b.dataset.k;$$('#m-pos button').forEach(x=>x.classList.toggle('on',x===b));draw();});
     $$('#m-size button').forEach(b=>b.onclick=()=>{m.story=b.dataset.s==='1';$$('#m-size button').forEach(x=>x.classList.toggle('on',x===b));draw();});
-    $('#m-note').oninput=e=>{m.note=e.target.value;soon();};
     $('#m-share').onclick=()=>shareCard();$('#m-save').onclick=()=>saveCard();$('#m-post').onclick=()=>postCard('moment');
     draw();
   }
@@ -1579,7 +1579,7 @@ let rdT; function redrawSoon(){clearTimeout(rdT);rdT=setTimeout(redraw,250);}
 let drawSeq=0;
 async function redraw(){
   const seq=++drawSeq, c=state.create, cv=$('#c-cv'); if(!cv) return;
-  const o={noBorder:true,theme:c.bg?c.theme:(FRAMES['plain-teal']?'plain-teal':FRAMES['double-teal']?'double-teal':'double-cream'),story:c.story,layout:c.layout||'tall',photoSize:1,name:state.me.display_name,photoSrc:c.photo||state.me.photo_url,bgSrc:c.bg||null,credit:creditFor(c.bg)};
+  const o={clean:true,noBorder:true,theme:c.bg?c.theme:(FRAMES['plain-teal']?'plain-teal':FRAMES['double-teal']?'double-teal':'double-cream'),story:c.story,layout:c.layout||'tall',photoSize:1,name:state.me.display_name,photoSrc:c.photo||state.me.photo_url,bgSrc:c.bg||null,credit:creditFor(c.bg)};
   try{
     if(c.type==='verse'){const p=await getPassage(c.ref);Object.assign(o,{type:'verse',label:'My favourite verse',text:p.text,ref:c.ref,sub:c.note||'Growing with Daily Bread Circle'});}
     else if(c.type==='moment'){const m=MOMENTS.find(x=>x.k===c.moment)||MOMENTS[0];const p=await getPassage(m.ref);if(hasBlocked((c.mtitle||'')+' '+(c.mnote||'')))throw new Error('words');Object.assign(o,{type:'greeting',label:'My moment',title:(c.mtitle||'').trim()||m.title,msg:(c.mnote||'').trim()||m.msg,text:p.text,ref:m.ref,sub:'Thanking God for this moment'});}
@@ -1940,11 +1940,12 @@ async function drawCard(cv,o){
   if(!o.momentPos&&!o.noBorder) drawBorder(c,W,H,B,T);
   // Top label and date
   let y=M+(B==='imigongo'?6:B==='arch'?18:0)+(o.story?130:0);
+  if(!o.clean){ // clean cards have no label or date
   c.textBaseline='top';c.fillStyle=T.accent;c.font='700 28px Inter';if('letterSpacing' in c)c.letterSpacing='4px';
   c.fillText(o.label.toUpperCase(),M,y);
   c.textAlign='right';c.fillText(new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}).toUpperCase(),W-M,y);c.textAlign='left';if('letterSpacing' in c)c.letterSpacing='0px';
-  y+=72;
-  const fy=H-M-176-(B==='imigongo'?6:0)-(o.story?150:0), bottom=fy-(o.credit?96:50), bx=M, bw=W-2*M, avail=bottom-y;
+  y+=72;}else y+=10;
+  const fy=o.clean?H-M-40-(o.story?120:0):H-M-176-(B==='imigongo'?6:0)-(o.story?150:0), bottom=o.clean?fy-70:fy-(o.credit?96:50), bx=M, bw=W-2*M, avail=bottom-y;
   const img=L==='none'?null:await loadImg(o.photoSrc);
   const k=Math.max(0.6,Math.min(1.6,o.photoSize||1));
   if(o.momentPos){
@@ -1971,6 +1972,12 @@ async function drawCard(cv,o){
     if(o.type==='greeting') greetingFrame(c,px,y,pw,ph,T);
     const ty=y+ph+(o.type==='greeting'?64:48);
     drawContent(c,o,T,bx,ty,bw,bottom-ty,L==='tall'?'center':'left');
+  }
+  if(o.clean){ // only the logo and the app name, centred at the bottom
+    c.save();c.shadowColor='transparent';c.shadowBlur=0;const s2=56;c.font='600 38px Fraunces, Georgia, serif';c.textBaseline='middle';c.textAlign='left';
+    const tw=c.measureText('Daily Bread Circle').width,bx2=(W-(s2+18+tw))/2,by2=H-M-(o.story?120:0)-10;
+    c.shadowColor=bgImg?'rgba(0,0,0,0.55)':'transparent';c.shadowBlur=bgImg?14:0;drawLogo(c,bx2,by2-s2/2,s2);c.fillStyle=bgImg?'#FFFFFF':T.ink;c.fillText('Daily Bread Circle',bx2+s2+18,by2+2);c.restore();
+    return;
   }
   // Photo credit for gallery scenes: Daily Bread Photos with the logo, or the member's name
   if(o.credit){
@@ -3179,9 +3186,14 @@ function stPanel(){
         <label class="st-chip on">${ic('image',16)} Phone<input type="file" id="st-lib" accept="image/*" multiple class="hide"></label>
         <button type="button" class="st-chip on" id="st-gal">🌄 My uploads (pick several)</button>
         <button type="button" class="st-chip ${st.fit==='fit'?'on2':''}" data-fit="fit">Whole photo</button><button type="button" class="st-chip ${st.fit==='fill'?'on2':''}" data-fit="fill">Fill screen</button></div>
+      <div class="st-row st-ups" id="st-ups"><span class="st-note">Your uploads</span><span class="st-note">Loading...</span></div>
       <div class="st-row st-thumbs">${st.photos.length?st.photos.map((p,i)=>`<div class="st-th ${i===(st.cur||0)?'sel':''}" data-cur="${i}"><img src="${p.kind==='scene'?'':esc(p.url)}" data-i="${i}" alt="Photo ${i+1}"><span class="st-num">${i+1}</span>
           <button type="button" data-mv="${i}" data-d="-1" aria-label="Move earlier">‹</button><button type="button" data-rm="${i}" aria-label="Remove">✕</button><button type="button" data-mv="${i}" data-d="1" aria-label="Move later">›</button></div>`).join(''):'<span class="st-note">Add one photo, or several for a reel that moves from photo to photo. </span>'}</div>
       ${st.photos.length&&st.fit==='fill'?slider('ph-zoom','Zoom photo '+((st.cur||0)+1),1,3,0.01,stCrop(st.cur||0).z,v=>Math.round(v*100)+'%')+'<p class="st-note" style="padding:0 14px">Drag the photo on the preview to choose what shows.</p>':''}`;
+    loadScenes().then(list=>{const l=list.filter(x=>x.status==='approved'&&x.official),el=$('#st-ups');if(!el)return;
+      el.innerHTML='<span class="st-note">Your uploads</span>'+(l.length?l.map(x=>`<button type="button" class="st-up" data-up="${x.id}" aria-label="Add ${esc(x.title)}"><img src="${esc(x.image_url)}" alt="" loading="lazy"><span>＋</span></button>`).join(''):'<span class="st-note">Upload photos in Me > Scene gallery and they appear here.</span>');
+      $$('[data-up]',el).forEach(b=>b.onclick=()=>{const x=l.find(y=>y.id===+b.dataset.up);st.photos.push({kind:'img',url:x.image_url,crop:{x:0,y:-0.25,z:1}});st.cur=st.photos.length-1;toast('Added: '+x.title);stRefresh();});
+    }).catch(()=>{});
     $$('[data-cur]',P).forEach(d=>d.onclick=e=>{if(e.target.closest('button'))return;st.cur=+d.dataset.cur;stRefresh();});
     if($('#ph-zoom'))$('#ph-zoom').oninput=e=>{stCrop(st.cur||0).z=+e.target.value;$('#ph-zoom-v').textContent=Math.round(e.target.value*100)+'%';stRedrawFast();};
     $$('.st-th img',P).forEach(im=>{const p=st.photos[+im.dataset.i];if(p.kind==='scene'){stBase(p).then(cv=>{im.src=cv.toDataURL('image/jpeg',0.5);});}});
