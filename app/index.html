@@ -251,6 +251,11 @@ main{padding-bottom:130px}
 .home-greet{font-family:Fraunces,serif;font-size:21px;font-weight:600;line-height:1.2}
 .home-date{font-size:13px;color:var(--muted)}
 .pill.streak{background:linear-gradient(135deg,#FFF4D6,#FBE3A6);color:#8A5A0A;box-shadow:0 4px 12px rgba(226,185,59,.25);padding:8px 14px;font-size:15px}
+.me-thumb{width:64px;height:80px;border-radius:12px;object-fit:contain;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);flex:none}
+.bg-row{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.bg-row::-webkit-scrollbar{display:none}
+.bg-pick{flex:0 0 96px;border:2px solid transparent;border-radius:14px;padding:0;background:var(--soft);overflow:hidden;cursor:pointer;text-align:left}
+.bg-pick img{width:100%;height:110px;object-fit:contain;background:#1E1B16;display:block}.bg-pick span{display:block;font-size:11px;font-weight:600;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bg-pick.on{border-color:var(--gold2,#E2B93B);box-shadow:0 0 0 3px rgba(226,185,59,.3)}
 .hero2{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 20px;color:#FBF7EF;background:radial-gradient(600px 300px at 100% 0%,rgba(242,208,122,.28),transparent 60%),linear-gradient(150deg,#2A7A74 0%,#1F5F5B 40%,#0F3533 100%);box-shadow:var(--shadow2)}
 .hero2::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:18px solid rgba(242,208,122,.12)}
 .hero2-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
@@ -1332,7 +1337,7 @@ function openCreate(opts){
   state.create=Object.assign({type:'verse',ref:c.ref||DAILY_VERSES[mod(dayIndex(),DAILY_VERSES.length)],note:'',theme:null,story:false,slot:slotNow(),feeling:'Peace',msg:0,book:c.book||'John',chapter:c.chapter||1,takeaway:'',photo:null},c,opts);
   state.create.theme=opts.theme||(opts.type==='greeting'?SLOTS[state.create.slot].theme:(opts.type? (opts.type==='win'?'stars-night':opts.type==='milestone'?'corners-teal':'double-cream') : state.create.theme||'double-cream'));
   if(opts.type&&!opts.layout) state.create.layout=state.create.bg&&!state.create.photo?'none':{verse:'tall',greeting:'tall',moment:'tall',win:'split',milestone:'snapshot'}[opts.type];
-  if(opts.type==='moment'&&!opts.theme&&!state.create.bg) state.create.theme='plain-sc_sunrise';
+  if(opts.type&&state.create.hideMe) state.create.layout='none';
   go('create');
 }
 async function viewCreate(box){
@@ -1345,34 +1350,22 @@ async function viewCreate(box){
    <div class="seg five" id="c-type">${types.map(([k,l])=>`<button type="button" data-k="${k}" class="${c.type===k?'on':''}">${l}</button>`).join('')}</div>
    <div class="stack" style="margin-top:16px" id="c-form"></div>
    <div class="card stack" style="margin-top:16px;gap:12px">
-     <span style="font-weight:600;font-size:15px">Add a picture</span>
-     <p class="small muted">A selfie, a beautiful view, or a special moment. You choose if it goes on the card or fills the whole background.</p>
+     <div class="row between"><span style="font-weight:600;font-size:15px">Your photo</span>
+       <button type="button" class="link-btn" id="c-hide">${c.hideMe?'Show my photo':'Hide my photo'}</button></div>
+     <div class="row" style="gap:12px">${c.hideMe?'<div class="me-thumb ph-ava">Words only</div>':(c.photo||state.me.photo_url?`<img class="me-thumb" src="${esc(c.photo||state.me.photo_url)}" alt="Your photo on the card">`:'<div class="me-thumb ph-ava">'+ic('user',26)+'</div>')}
+       <p class="small muted" style="flex:1">We place your photo on the card for you, always whole and never cut.${c.photo?' <button type="button" class="link-btn" id="c-photo-reset" style="padding:0">Use my profile photo</button>':''}</p></div>
      <div class="grid3">
        <label class="pickbtn">${ic('camera',24)}<span>Selfie</span><input type="file" id="c-in-selfie" accept="image/*" capture="user" class="hide"></label>
        <label class="pickbtn">${ic('camera',24)}<span>Take photo</span><input type="file" id="c-in-shot" accept="image/*" capture="environment" class="hide"></label>
        <label class="pickbtn">${ic('image',24)}<span>From phone</span><input type="file" id="c-in-lib" accept="image/*" class="hide"></label>
      </div>
-     <button type="button" class="btn block" id="c-gal">${ic('image',18)}Scene gallery: use a photo of Rwanda as the background</button>
-     <div class="grid2">
-       <div class="slot"><span class="label-caps">On the card</span>
-         ${c.layout==='none'?'<div class="slot-img ph-ava">Words only</div>':(c.photo||state.me.photo_url?`<img class="slot-img" src="${esc(c.photo||state.me.photo_url)}" alt="Picture on the card">`:'<div class="slot-img ph-ava">'+ic('user',28)+'</div>')}
-         <div class="stack" style="gap:6px">${c.photo?'<button class="btn small" type="button" id="c-p2bg">Make it the background</button><button class="btn small" type="button" id="c-photo-reset">Use my profile photo</button>':(c.layout==='none'?'<button class="btn small" type="button" id="c-showme">Show my photo</button>':'<button class="btn small" type="button" id="c-hideme">Words only</button>')}</div></div>
-       <div class="slot"><span class="label-caps">Background</span>
-         ${c.bg?`<img class="slot-img" src="${esc(c.bg)}" alt="Background picture">`:`<canvas class="slot-img" id="c-bgthumb" width="216" height="270"></canvas>`}
-         <div class="stack" style="gap:6px">${c.bg?'<button class="btn small" type="button" id="c-bg2p">Put it on the card</button><button class="btn small danger" type="button" id="c-bg-x">Use a frame instead</button>':'<span class="small muted">'+esc(frameOf(c.theme).name)+'</span>'}</div></div>
-     </div>
-     <label class="field" style="margin-top:4px"><span>Photo size: <span id="c-psz-v" style="font-weight:400">${Math.round((c.photoSize||1)*100)}%</span></span>
-       <div class="row" style="gap:10px"><span class="small muted">Smaller</span><input type="range" id="c-psz" min="0.6" max="1.6" step="0.05" value="${c.photoSize||1}" style="flex:1;accent-color:var(--teal);min-height:44px"><span class="small muted">Bigger</span></div></label>
+   </div>
+   <div class="card stack" style="margin-top:12px;gap:10px">
+     <div class="row between"><span style="font-weight:600;font-size:15px">Background</span><span class="small muted">Photos by Daily Bread Circle</span></div>
+     <div class="bg-row" id="c-bgs"><div class="skeleton" style="height:96px;width:100%"></div></div>
    </div>
    <div style="margin-top:16px"><canvas class="preview" id="c-cv" aria-label="Card preview"></canvas></div>
-   <div class="stack" style="margin-top:16px">
-     <span style="font-weight:600;font-size:14px">Photo layout</span><div class="chips" id="c-layouts">${LAYOUTS.map(([k,l])=>`<button type="button" class="chip ${c.layout===k?'on':''}" data-l="${k}" aria-pressed="${c.layout===k}">${l}</button>`).join('')}</div>
-     <div class="row between"><span style="font-weight:600;font-size:14px">Frame</span><span class="small muted">${FRAME_COUNT} frames to choose from</span></div>
-     <div class="chips" id="c-fcats">${FRAME_GROUPS.map(([g],i)=>`<button type="button" class="chip ${i===fcatOf(c.theme)?'on':''}" data-i="${i}">${esc(g)}</button>`).join('')}</div>
-     <div class="fgrid" id="c-frames"></div>
-     <p class="small muted" id="c-fname"></p>
-     <div class="seg"><button type="button" data-s="0" class="${!c.story?'on':''}">Post (4:5)</button><button type="button" data-s="1" class="${c.story?'on':''}">Status (9:16)</button></div>
-   </div>
+   <div class="seg" style="margin-top:14px"><button type="button" data-s="0" class="${!c.story?'on':''}">Post (4:5)</button><button type="button" data-s="1" class="${c.story?'on':''}">Status (9:16)</button></div>
    <div class="stack" style="margin-top:18px">
      <button class="btn pri block" type="button" id="c-wa">${ic('share')}Share to WhatsApp, Instagram, Facebook...</button>
      <div class="grid2"><button class="btn" type="button" id="c-dl">${ic('download')}Save to Photos</button><button class="btn" type="button" id="c-post">${ic('people')}Post to Community</button></div>
@@ -1380,30 +1373,23 @@ async function viewCreate(box){
    </div>`;
   $$('#c-type button').forEach(b=>b.onclick=()=>openCreate({type:b.dataset.k}));
   $('#c-moment').onclick=()=>go('moment');
-  drawFramePicker(fcatOf(c.theme));
-  $$('#c-fcats .chip').forEach(b=>b.onclick=()=>{$$('#c-fcats .chip').forEach(x=>x.classList.toggle('on',x===b));drawFramePicker(+b.dataset.i);});
-  $$('#c-layouts .chip').forEach(b=>b.onclick=()=>{c.layout=b.dataset.l;$$('#c-layouts .chip').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});redraw();});
   $$('.seg [data-s]').forEach(b=>b.onclick=()=>{c.story=b.dataset.s==='1';$$('.seg [data-s]').forEach(x=>x.classList.toggle('on',x===b));redraw();});
-  const asCard=async url=>{c.photo=url;if(c.layout==='none')c.layout='tall';
-    const im=await loadImg(url); if(im&&im.width>im.height*1.15&&(c.layout==='tall'||c.layout==='snapshot')){c.layout='wide';toast('Wide picture: using the Wide photo layout');}
-    openCreate({});};
-  const asBg=url=>{c.bg=url;if(!c.photo){c.layout='none';toast('Your picture fills the card. Tap "Show my photo" to add yourself on top.',4000);}openCreate({});};
-  const picked=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(await shrinkImage(f,1600));
-    const sh=sheet(`<div class="row between"><h2>Use this picture</h2><button class="icon-btn" type="button" data-close aria-label="Close">${ic('close')}</button></div>
-      <img src="${url}" alt="Your picture" style="width:100%;max-height:300px;object-fit:contain;border-radius:14px;background:var(--soft);margin:12px 0">
-      <div class="stack"><button class="btn pri block" type="button" id="u-card" style="min-height:56px;flex-direction:column;gap:2px">On the card<span style="font-weight:400;font-size:12px;opacity:.85">Framed on top of the background you choose</span></button>
-      <button class="btn block" type="button" id="u-bg" style="min-height:56px;flex-direction:column;gap:2px">As the whole background<span style="font-weight:400;font-size:12px;opacity:.85">Fills the card behind the words. Beautiful for views and moments</span></button></div>`);
-    $('#u-card',sh.el).onclick=()=>{sh.close();asCard(url);};$('#u-bg',sh.el).onclick=()=>{sh.close();asBg(url);};};
+  // the layout follows the photo by itself: wide photos get the wide layout, others the tall one
+  const autoLayout=async()=>{if(c.hideMe){c.layout='none';return;}const def={verse:'tall',greeting:'tall',moment:'tall',win:'split',milestone:'snapshot'}[c.type]||'tall';
+    const im=await loadImg(c.photo||state.me.photo_url);c.layout=im&&im.width>im.height*1.15&&(def==='tall'||def==='snapshot')?'wide':def;};
+  const setPhoto=async url=>{c.photo=url;c.hideMe=false;await autoLayout();openCreate({});};
+  const picked=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;setPhoto(URL.createObjectURL(await shrinkImage(f,1600)));};
   ['#c-in-selfie','#c-in-shot','#c-in-lib'].forEach(id=>$(id).onchange=picked);
-  $('#c-gal').onclick=()=>openGallery(url=>asBg(url));
-  $('#c-psz').oninput=e=>{c.photoSize=+e.target.value;$('#c-psz-v').textContent=Math.round(c.photoSize*100)+'%';if(c.layout==='none'){c.layout='tall';$$('#c-layouts .chip').forEach(x=>{const on=x.dataset.l==='tall';x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});}redrawSoon();};
-  if($('#c-photo-reset')) $('#c-photo-reset').onclick=()=>{c.photo=null;if(c.layout==='none')c.layout='tall';openCreate({});};
-  if($('#c-p2bg')) $('#c-p2bg').onclick=()=>{c.bg=c.photo;c.photo=null;c.layout='none';openCreate({});};
-  if($('#c-bg2p')) $('#c-bg2p').onclick=()=>{const u=c.bg;c.bg=null;asCard(u);};
-  if($('#c-bg-x')) $('#c-bg-x').onclick=()=>{c.bg=null;if(c.layout==='none'&&!c.photo)c.layout='tall';openCreate({});};
-  if($('#c-showme')) $('#c-showme').onclick=()=>{c.layout='tall';openCreate({});};
-  if($('#c-hideme')) $('#c-hideme').onclick=()=>{c.layout='none';openCreate({});};
-  if($('#c-bgthumb')) drawFrameThumb($('#c-bgthumb'),c.theme);
+  $('#c-hide').onclick=async()=>{c.hideMe=!c.hideMe;await autoLayout();openCreate({});};
+  if($('#c-photo-reset')) $('#c-photo-reset').onclick=async()=>{c.photo=null;await autoLayout();openCreate({});};
+  // backgrounds: only your Daily Bread Circle photos
+  loadScenes().then(async list=>{const l=list.filter(x=>x.status==='approved'&&x.official),el=$('#c-bgs');if(!el)return;
+    if(!l.length){el.innerHTML='<p class="small muted">New background photos are coming soon.</p>';if(c.bg){c.bg=null;redraw();}return;}
+    if(!c.bg||!l.some(x=>x.image_url===c.bg)){c.bg=l[0].image_url;redraw();}
+    el.innerHTML=l.map(x=>`<button type="button" class="bg-pick ${x.image_url===c.bg?'on':''}" data-u="${esc(x.image_url)}" aria-label="${esc(x.title)}"><img src="${esc(x.image_url)}" alt="" loading="lazy"><span>${esc(x.title)}</span></button>`).join('');
+    $$('.bg-pick',el).forEach(b=>b.onclick=()=>{c.bg=b.dataset.u;$$('.bg-pick',el).forEach(x=>x.classList.toggle('on',x===b));redraw();});
+  }).catch(()=>{const el=$('#c-bgs');if(el)el.innerHTML='';});
+  if(!c.layoutAuto){c.layoutAuto=true;autoLayout().then(()=>redraw());}
   drawForm(); redraw();
   $('#c-wa').onclick=()=>shareCard();
   $('#c-dl').onclick=()=>saveCard();
@@ -1423,10 +1409,10 @@ async function openGallery(onPick,opts={}){
   const s=sheet(`<div class="row between"><h2>Scene gallery</h2><button class="icon-btn" type="button" data-close aria-label="Close">${ic('close')}</button></div>
     <p class="small muted" style="margin:4px 0 12px">Beautiful places to put behind God's Word. Tap one to use it.</p>
     <div class="scgrid" id="g-grid"><div class="skeleton" style="height:160px"></div></div>
-    <div class="card stack" style="margin-top:16px;gap:8px"><span style="font-weight:600">${isModMe()?'Add photos to the gallery':'Share your best photo'}</span>
+    <div class="card stack ${isModMe()?'':'hide'}" style="margin-top:16px;gap:8px"><span style="font-weight:600">${isModMe()?'Add photos to the gallery':'Share your best photo'}</span>
       <p class="small muted">${isModMe()?'They appear for everyone at once, credited to Daily Bread Photos.':'A moderator will look at it first. Once approved, everyone can use it with your name on it.'}</p>
       <label class="btn pri" style="cursor:pointer">${ic('image',18)}${isModMe()?'Choose photos':'Choose a photo'}<input type="file" id="g-add" accept="image/*" ${isModMe()?'multiple':''} class="hide"></label></div>`);
-  const fill=async()=>{try{const list=(await loadScenes()).filter(x=>x.status==='approved'&&(!opts.mine||x.official));
+  const fill=async()=>{try{const list=(await loadScenes()).filter(x=>x.status==='approved'&&x.official);
       $('#g-grid',s.el).innerHTML=list.length?list.map(x=>sceneTile(x)).join(''):'<p class="small muted">No scenes yet. '+(isModMe()?'Add the first ones below.':'Check back soon.')+'</p>';
       $$('[data-sc]',s.el).forEach(b=>b.onclick=()=>{const x=list.find(y=>y.id===+b.dataset.sc);s.close();onPick(x.image_url);});
     }catch(e){$('#g-grid',s.el).innerHTML=`<div class="note bad">${esc(e.message)}</div>`;}};
@@ -1524,7 +1510,7 @@ async function viewMoment(box){
   ['#m-shot','#m-selfie','#m-lib'].forEach(id=>$(id).onchange=got);
   const useScene=url=>{m.photo=url;viewMoment(box);window.scrollTo(0,0);};
   $$('[data-gal]',box).forEach(b=>b.onclick=()=>openGallery(useScene));
-  if($('#m-scenes-mini')) loadScenes().then(list=>{const l=list.filter(x=>x.status==='approved').slice(0,6),el=$('#m-scenes-mini');if(!el)return;
+  if($('#m-scenes-mini')) loadScenes().then(list=>{const l=list.filter(x=>x.status==='approved'&&x.official).slice(0,6),el=$('#m-scenes-mini');if(!el)return;
     el.innerHTML=l.length?l.map(x=>sceneTile(x)).join(''):'<p class="small muted">Beautiful photos of Rwanda will appear here soon.</p>';
     $$('[data-sc]',el).forEach(b=>b.onclick=()=>useScene(l.find(y=>y.id===+b.dataset.sc).image_url));}).catch(()=>{});
 }
@@ -1584,7 +1570,7 @@ let rdT; function redrawSoon(){clearTimeout(rdT);rdT=setTimeout(redraw,250);}
 let drawSeq=0;
 async function redraw(){
   const seq=++drawSeq, c=state.create, cv=$('#c-cv'); if(!cv) return;
-  const o={theme:c.theme,story:c.story,layout:c.layout||'tall',photoSize:c.photoSize||1,name:state.me.display_name,photoSrc:c.photo||state.me.photo_url,bgSrc:c.bg||null,credit:creditFor(c.bg)};
+  const o={noBorder:true,theme:c.theme,story:c.story,layout:c.layout||'tall',photoSize:1,name:state.me.display_name,photoSrc:c.photo||state.me.photo_url,bgSrc:c.bg||null,credit:creditFor(c.bg)};
   try{
     if(c.type==='verse'){const p=await getPassage(c.ref);Object.assign(o,{type:'verse',label:'My favourite verse',text:p.text,ref:c.ref,sub:c.note||'Growing with Daily Bread Circle'});}
     else if(c.type==='moment'){const m=MOMENTS.find(x=>x.k===c.moment)||MOMENTS[0];const p=await getPassage(m.ref);if(hasBlocked((c.mtitle||'')+' '+(c.mnote||'')))throw new Error('words');Object.assign(o,{type:'greeting',label:'My moment',title:(c.mtitle||'').trim()||m.title,msg:(c.mnote||'').trim()||m.msg,text:p.text,ref:m.ref,sub:'Thanking God for this moment'});}
@@ -1942,7 +1928,7 @@ async function drawCard(cv,o){
   }else drawBackground(c,W,H,T);
   if(T.scene){T={...T,bg:['#1E1B16','#1E1B16']};}
   if(bgImg||T.scene){c.shadowColor='rgba(0,0,0,0.45)';c.shadowBlur=12;}
-  if(!o.momentPos) drawBorder(c,W,H,B,T);
+  if(!o.momentPos&&!o.noBorder) drawBorder(c,W,H,B,T);
   // Top label and date
   let y=M+(B==='imigongo'?6:B==='arch'?18:0)+(o.story?130:0);
   c.textBaseline='top';c.fillStyle=T.accent;c.font='700 28px Inter';if('letterSpacing' in c)c.letterSpacing='4px';
