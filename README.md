@@ -8,4 +8,4 @@ The app uses the Supabase publishable key only. Never add the secret or service_
 
 ## Automatic updates
 
-Every change to `app/` on `main` is sent to Cloudflare Pages (dailybreadcircle.pages.dev) by `.github/workflows/deploy-app.yml`. It needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+Cloudflare Pages is connected to this repository. Every change on `main` publishes the `app` folder to dailybreadcircle.pages.dev (Cloudflare setting: Build output directory = `app`).
