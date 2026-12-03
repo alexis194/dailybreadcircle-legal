@@ -1361,21 +1361,10 @@ async function viewCreate(box){
   const c=state.create;
   if(c.type==='win' && !state.lastWin){const d=await api.completion(state.user.id,ymd());if(d){const l=LESSONS.find(x=>x.id===d.lesson_id)||LESSONS[0];state.lastWin={score:d.score,total:3,title:l.title,key:l.key};}}
   const types=[['verse','Verse'],['moment','Moment'],['greeting','Greeting'],['win','Win'],['milestone','Milestone']];
-  box.innerHTML=`<h1>Make a card</h1><p class="small muted" style="margin:4px 0 14px">Your photo, your name, God's Word.</p>
+  box.innerHTML=`<h1>Make a card</h1><p class="small muted" style="margin:4px 0 14px">A beautiful picture and God's Word.</p>
    <button type="button" class="smbtn" id="c-moment" style="margin:0 0 16px">${ic('camera',30)}<div style="flex:1"><div style="font-weight:700;font-size:17px">Share the moment</div><div class="small" style="opacity:.9">Just your picture and a verse. No frames.</div></div>${ic('fwd',20)}</button>
    <div class="seg five" id="c-type">${types.map(([k,l])=>`<button type="button" data-k="${k}" class="${c.type===k?'on':''}">${l}</button>`).join('')}</div>
    <div class="stack" style="margin-top:16px" id="c-form"></div>
-   <div class="card stack" style="margin-top:16px;gap:12px">
-     <div class="row between"><span style="font-weight:600;font-size:15px">Your photo</span>
-       <button type="button" class="link-btn" id="c-hide">${c.hideMe?'Show my photo':'Hide my photo'}</button></div>
-     <div class="row" style="gap:12px">${c.hideMe?'<div class="me-thumb ph-ava">Words only</div>':(c.photo||state.me.photo_url?`<img class="me-thumb" src="${esc(c.photo||state.me.photo_url)}" alt="Your photo on the card">`:'<div class="me-thumb ph-ava">'+ic('user',26)+'</div>')}
-       <p class="small muted" style="flex:1">We place your photo on the card for you, always whole and never cut.${c.photo?' <button type="button" class="link-btn" id="c-photo-reset" style="padding:0">Use my profile photo</button>':''}</p></div>
-     <div class="grid3">
-       <label class="pickbtn">${ic('camera',24)}<span>Selfie</span><input type="file" id="c-in-selfie" accept="image/*" capture="user" class="hide"></label>
-       <label class="pickbtn">${ic('camera',24)}<span>Take photo</span><input type="file" id="c-in-shot" accept="image/*" capture="environment" class="hide"></label>
-       <label class="pickbtn">${ic('image',24)}<span>From phone</span><input type="file" id="c-in-lib" accept="image/*" class="hide"></label>
-     </div>
-   </div>
    <div class="card stack" style="margin-top:12px;gap:10px">
      <div class="row between"><span style="font-weight:600;font-size:15px">Background</span><span class="small muted">Photos by Daily Bread Circle</span></div>
      <div class="bg-row" id="c-bgs"><div class="skeleton" style="height:96px;width:100%"></div></div>
@@ -1391,13 +1380,12 @@ async function viewCreate(box){
   $('#c-moment').onclick=()=>go('moment');
   $$('.seg [data-s]').forEach(b=>b.onclick=()=>{c.story=b.dataset.s==='1';$$('.seg [data-s]').forEach(x=>x.classList.toggle('on',x===b));redraw();});
   // the layout follows the photo by itself: wide photos get the wide layout, others the tall one
-  const autoLayout=async()=>{if(c.hideMe){c.layout='none';return;}const def={verse:'tall',greeting:'tall',moment:'tall',win:'split',milestone:'snapshot'}[c.type]||'tall';
+  const autoLayout=async()=>{c.layout='none';return; // cards show only the background picture and the words
+    if(c.hideMe){c.layout='none';return;}const def={verse:'tall',greeting:'tall',moment:'tall',win:'split',milestone:'snapshot'}[c.type]||'tall';
     const im=await loadImg(c.photo||state.me.photo_url);c.layout=im&&im.width>im.height*1.15&&(def==='tall'||def==='snapshot')?'wide':def;};
   const setPhoto=async url=>{c.photo=url;c.hideMe=false;await autoLayout();openCreate({});};
   const picked=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;setPhoto(URL.createObjectURL(await shrinkImage(f,1600)));};
-  ['#c-in-selfie','#c-in-shot','#c-in-lib'].forEach(id=>$(id).onchange=picked);
-  $('#c-hide').onclick=async()=>{c.hideMe=!c.hideMe;await autoLayout();openCreate({});};
-  if($('#c-photo-reset')) $('#c-photo-reset').onclick=async()=>{c.photo=null;await autoLayout();openCreate({});};
+
   // backgrounds: only your Daily Bread Circle photos
   loadScenes().then(async list=>{const l=list.filter(x=>x.status==='approved'&&x.official),el=$('#c-bgs');if(!el)return;
     if(!l.length){el.innerHTML='<p class="small muted">New background photos are coming soon.</p>';if(c.bg){c.bg=null;redraw();}return;}
@@ -1597,7 +1585,7 @@ let rdT; function redrawSoon(){clearTimeout(rdT);rdT=setTimeout(redraw,250);}
 let drawSeq=0;
 async function redraw(){
   const seq=++drawSeq, c=state.create, cv=$('#c-cv'); if(!cv) return;
-  const o={clean:true,noBorder:true,theme:c.bg?c.theme:(FRAMES['plain-teal']?'plain-teal':FRAMES['double-teal']?'double-teal':'double-cream'),story:c.story,layout:c.layout||'tall',photoSize:1,name:state.me.display_name,photoSrc:c.photo||state.me.photo_url,bgSrc:c.bg||null,credit:creditFor(c.bg)};
+  const o={clean:true,noBorder:true,layout:'none',theme:c.bg?c.theme:(FRAMES['plain-teal']?'plain-teal':FRAMES['double-teal']?'double-teal':'double-cream'),story:c.story,photoSize:1,name:state.me.display_name,photoSrc:null,bgSrc:c.bg||null,credit:creditFor(c.bg)};
   try{
     if(c.type==='verse'){const p=await getPassage(c.ref);Object.assign(o,{type:'verse',label:'My favourite verse',text:p.text,ref:c.ref,sub:c.note||'Growing with Daily Bread Circle'});}
     else if(c.type==='moment'){const m=MOMENTS.find(x=>x.k===c.moment)||MOMENTS[0];const p=await getPassage(m.ref);if(hasBlocked((c.mtitle||'')+' '+(c.mnote||'')))throw new Error('words');Object.assign(o,{type:'greeting',label:'My moment',title:(c.mtitle||'').trim()||m.title,msg:(c.mnote||'').trim()||m.msg,text:p.text,ref:m.ref,sub:'Thanking God for this moment'});}
@@ -1883,7 +1871,7 @@ function drawContent(c,o,T,x,y,w,h,align){
   if(!_measureCtx){const m=document.createElement('canvas');m.width=1080;m.height=4000;_measureCtx=m.getContext('2d');}
   const mc=_measureCtx, big=1e5;
   const used=z=>{mc.clearRect(0,0,1080,4000);return drawContentZ(mc,o,T,x,0,w,big,align,z);};
-  let lo=0.6,hi=o.type==='verse'?1.9:2.3;
+  let lo=0.6,hi=o.type==='verse'?(o.big&&!o.momentPos?1.45:1.9):(o.big?1.8:2.3);
   if(used(lo)>h){lo=0.6;hi=0.6;}
   else{for(let i=0;i<9;i++){const mid=(lo+hi)/2;if(used(mid)<=h)lo=mid;else hi=mid;}}
   const z=lo, need=Math.min(h,used(z)), top=y+Math.max(0,(h-need)/2);
