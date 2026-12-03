@@ -1,0 +1,4 @@
+# Tells Cloudflare Pages to publish the app folder (the privacy page at the top stays on GitHub Pages)
+name = "dailybreadcircle"
+pages_build_output_dir = "./app"
+compatibility_date = "2024-09-23"
