@@ -2,7 +2,7 @@
    PIC2REEL APP: home page, photo library, brand
    ========================================================= */
 /* ---------- brand mark drawn on every post, story and reel ---------- */
-const P2R_URL='https://dailybreadcircle.pages.dev/pic2reel/';
+const P2R_URL=location.protocol.startsWith('http')?location.origin+location.pathname:'https://dailybreadcircle.pages.dev/pic2reel/';
 const P2R_BRANDS={
   pic2reel:{label:'Pic2Reel',name:'Pic2Reel',noFrom:true,tag:'Pic2Reel',logo:'p2r',link:P2R_URL,
     cta:'Made free with Pic2Reel. Turn any photo into a verse reel',wa:'Make your own free on Pic2Reel',ig:'Made with Pic2Reel, free.'},

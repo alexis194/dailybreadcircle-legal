@@ -172,6 +172,9 @@ body.st-open{overflow:hidden}
 .st-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:4px 12px}
 .st-stage canvas,.st-stage img,.st-stage video{max-width:100%;max-height:100%;border-radius:12px;display:block;touch-action:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .st-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.st-mbar{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:2px;background:rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px;z-index:3;max-width:calc(100% - 40px);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.st-mbar button{border:0;background:none;color:#fff;font:600 13.5px Inter,sans-serif;min-height:38px;min-width:38px;border-radius:999px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-mbar .st-mplay{padding:0 12px;max-width:220px}.st-mbar.on .st-mplay{background:#E2B93B;color:#111}
 .st-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);font-size:12px;padding:6px 12px;border-radius:999px;pointer-events:none;transition:opacity .4s}
 .st-panel{min-height:132px;max-height:190px;overflow-y:auto;padding:8px 0 4px;border-top:1px solid #222}
 .st-row{display:flex;gap:8px;overflow-x:auto;padding:4px 12px;align-items:center;scrollbar-width:none}
@@ -1140,6 +1143,7 @@ async function openStudio(){
       <button class="st-done" type="button" id="st-done">Done</button></header>
     <div class="st-stage" id="st-stage"><canvas id="st-cv" aria-label="Preview"></canvas>
       <button class="st-play hide" type="button" id="st-play" aria-label="Play the reel"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></button>
+      <div class="st-mbar hide" id="st-mbar" role="group" aria-label="Music"><button type="button" id="st-mprev" aria-label="Previous music">‹</button><button type="button" id="st-mplay" class="st-mplay"></button><button type="button" id="st-mnext" aria-label="Next music">›</button></div>
       <div class="st-hint" id="st-hint">Drag the words or the photo. Pinch to zoom.</div></div>
     <div class="st-panel" id="st-panel"></div>
     <nav class="st-tools" id="st-tools"></nav>`;
@@ -1148,6 +1152,8 @@ async function openStudio(){
   $$('#st-fmt button',el).forEach(b=>b.onclick=()=>{st.fmt=b.dataset.f;if(st.fmt!=='reel'&&['motion','music'].includes(st.tool))st.tool='text';stRefresh();});
   stEl('#st-done').onclick=stDone;
   stEl('#st-play').onclick=stPlayPreview;
+  stEl('#st-mplay').onclick=()=>{if(stListening){stStopListen();stPanel();}else stListen();};
+  stEl('#st-mprev').onclick=()=>stMusicStep(-1);stEl('#st-mnext').onclick=()=>stMusicStep(1);
   stBindDrag();
   if(!st.text) await stLoadVerse();
   if(!st.photos.length) st.tool='photos';
@@ -1163,6 +1169,7 @@ function stRefresh(){
   stEl('#st-tools').innerHTML=stTools().map(([k,i,l])=>`<button type="button" data-t="${k}" class="${st.tool===k?'on':''}">${ST_ICON[i]}<span>${l}</span></button>`).join('');
   $$('#st-tools button').forEach(b=>b.onclick=()=>{st.tool=b.dataset.t;stRefresh();});
   stEl('#st-play').classList.toggle('hide',st.fmt!=='reel');
+  if(st.fmt!=='reel')stStopListen();stMbar();
   const hint=stEl('#st-hint');if(hint){hint.style.opacity=1;hint.textContent=st.tool==='emph'?'Tap words to make them stand out':st.tool==='edge'?'Drag up or down on the photo to set the depth':st.tool==='alive'?'Dashed lines show the moving areas':'Drag the words or the photo. Pinch to zoom.';}
   const on=stEl('#st-tools .on');if(on)on.scrollIntoView({inline:'nearest',block:'nearest'});
   stPanel();stRedraw();
@@ -1357,7 +1364,7 @@ function stPanel(){
   }else if(T==='music'){
     const cus=st.custom||{layers:['piano','pad'],key:0,bpm:62,prog:0};
     P.innerHTML=`<div class="st-row">${chipsHTML(ST_MUSIC.map(([k])=>[k,k]),st.music,'mus')}</div>
-      <div class="st-row"><button type="button" class="st-chip ${stListening?'on2':''}" id="st-listen">${stListening?'■ Stop music':'🎧 Listen'}</button><button type="button" class="st-chip" id="st-watch">▶ Watch the reel</button><span class="st-sep"></span><button type="button" class="st-chip on" id="st-dice">🎲 Surprise me</button><button type="button" class="st-chip ${st.music==='Custom'?'on2':''}" id="st-own">Build your own</button><span class="st-note">The music ends with the verse.</span></div>
+      <div class="st-row"><button type="button" class="st-chip ${stListening?'on2':''}" id="st-listen">${stListening?'■ Stop music':'🎧 Listen while editing'}</button><button type="button" class="st-chip" id="st-watch">▶ Watch the reel</button><span class="st-sep"></span><button type="button" class="st-chip on" id="st-dice">🎲 Surprise me</button><button type="button" class="st-chip ${st.music==='Custom'?'on2':''}" id="st-own">Build your own</button><span class="st-note">The music ends with the verse.</span></div>
       <div class="st-row ${st.music==='Custom'?'':'hide'}" id="st-mix">${ST_LAYERS.map(([k,l])=>`<button type="button" class="st-chip ${cus.layers.includes(k)?'on2':''}" data-lay="${k}">${l}</button>`).join('')}
         <span class="st-sep"></span>${chipsHTML([['54','Very slow'],['62','Slow'],['72','Flowing']],String(cus.bpm),'bpm')}</div>`;
     $$('[data-mus]',P).forEach(b=>b.onclick=()=>{st.music=b.dataset.mus;stPanel();stListen();});
@@ -1454,16 +1461,20 @@ async function stPlayPreview(){
 }
 // Hear a music choice straight away: a 15 second sample that ends on its final chord, like the reel
 let stListening=null;
-async function stListen(){
+async function stListen(again){
   stStopListen();stStopPreview();const ac=stAudioCtx();const tok={};stListening=tok;
-  if(!stMusicSpec().layers.length){stListening=null;toast('No music chosen');stPanel();return;}
-  toast('Playing: '+(st.music==='Custom'?'your mix':st.music),2200);stPanel();
+  if(!stMusicSpec().layers.length){stListening=null;toast('No music chosen');stPanel();stMbar();return;}
+  if(!again){toast('Playing: '+(st.music==='Custom'?'your mix':st.music)+'. It keeps playing while you edit.',2600);stPanel();}stMbar();
   let buf=null;try{buf=await stMusic(15,11);}catch(e){console.warn(e);}
   if(stListening!==tok||!buf){if(stListening===tok){stListening=null;stPanel();}return;}
   const src=ac.createBufferSource();src.buffer=buf;src.connect(ac.destination);src.start();tok.src=src;
-  src.onended=()=>{if(stListening===tok){stListening=null;if(st.tool==='music')stPanel();}};
+  src.onended=()=>{if(stListening===tok){stListening=null;stListen(true);}};
+  stMbar();
 }
-function stStopListen(){if(stListening){try{stListening.src&&stListening.src.stop();}catch(e){}stListening=null;}}
+function stStopListen(){if(stListening){const l=stListening;stListening=null;try{l.src&&l.src.stop();}catch(e){}}stMbar();}
+function stMbar(){const b=$('#st-mbar');if(!b||!st)return;b.classList.toggle('hide',st.fmt!=='reel');const nm=st.music==='Custom'?'My mix':st.music;
+  $('#st-mplay').innerHTML=(stListening?'<b>■</b>':'<b>▶</b>')+' ♪ '+esc(nm);$('#st-mplay').setAttribute('aria-label',(stListening?'Stop ':'Play ')+nm);b.classList.toggle('on',!!stListening);}
+function stMusicStep(d){const names=ST_MUSIC.map(m=>m[0]);let i=names.indexOf(st.music);i=i<0?0:mod(i+d,names.length);st.music=names[i];if(st.tool==='music')stPanel();stRedrawFast&&stRedrawFast();stListen();}
 function stStopPreview(){if(stPrev){stPrev.stop=true;try{stPrev.src&&stPrev.src.stop();}catch(e){}stPrev=null;const b=$('#st-play');if(b&&st.fmt==='reel')b.classList.remove('hide');}}
 
 /* ---------- finish: render, then share ---------- */
@@ -1614,7 +1625,7 @@ const SH_LOGO={
    PIC2REEL APP: home page, photo library, brand
    ========================================================= */
 /* ---------- brand mark drawn on every post, story and reel ---------- */
-const P2R_URL='https://dailybreadcircle.pages.dev/pic2reel/';
+const P2R_URL=location.protocol.startsWith('http')?location.origin+location.pathname:'https://dailybreadcircle.pages.dev/pic2reel/';
 const P2R_BRANDS={
   pic2reel:{label:'Pic2Reel',name:'Pic2Reel',noFrom:true,tag:'Pic2Reel',logo:'p2r',link:P2R_URL,
     cta:'Made free with Pic2Reel. Turn any photo into a verse reel',wa:'Make your own free on Pic2Reel',ig:'Made with Pic2Reel, free.'},
