@@ -1570,7 +1570,7 @@ let rdT; function redrawSoon(){clearTimeout(rdT);rdT=setTimeout(redraw,250);}
 let drawSeq=0;
 async function redraw(){
   const seq=++drawSeq, c=state.create, cv=$('#c-cv'); if(!cv) return;
-  const o={noBorder:true,theme:c.theme,story:c.story,layout:c.layout||'tall',photoSize:1,name:state.me.display_name,photoSrc:c.photo||state.me.photo_url,bgSrc:c.bg||null,credit:creditFor(c.bg)};
+  const o={noBorder:true,theme:c.bg?c.theme:(FRAMES['plain-teal']?'plain-teal':FRAMES['double-teal']?'double-teal':'double-cream'),story:c.story,layout:c.layout||'tall',photoSize:1,name:state.me.display_name,photoSrc:c.photo||state.me.photo_url,bgSrc:c.bg||null,credit:creditFor(c.bg)};
   try{
     if(c.type==='verse'){const p=await getPassage(c.ref);Object.assign(o,{type:'verse',label:'My favourite verse',text:p.text,ref:c.ref,sub:c.note||'Growing with Daily Bread Circle'});}
     else if(c.type==='moment'){const m=MOMENTS.find(x=>x.k===c.moment)||MOMENTS[0];const p=await getPassage(m.ref);if(hasBlocked((c.mtitle||'')+' '+(c.mnote||'')))throw new Error('words');Object.assign(o,{type:'greeting',label:'My moment',title:(c.mtitle||'').trim()||m.title,msg:(c.mnote||'').trim()||m.msg,text:p.text,ref:m.ref,sub:'Thanking God for this moment'});}
