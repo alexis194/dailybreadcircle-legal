@@ -262,6 +262,16 @@ body.st-open .sheet-bg{z-index:95}
 .toast{z-index:120!important}
 .st-up{position:relative;flex:0 0 auto;width:64px;height:80px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.15);padding:0;background:#222;cursor:pointer}
 .st-up img{width:100%;height:100%;object-fit:contain}.st-up span{position:absolute;right:3px;bottom:3px;width:22px;height:22px;border-radius:50%;background:#E2B93B;color:#111;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.vsel-wrap{position:relative}
+.vsel-wrap::after{content:"";position:absolute;right:16px;top:50%;width:10px;height:10px;border-right:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+select.vsel{width:100%;min-height:52px;appearance:none;-webkit-appearance:none;border-radius:14px;border:1.5px solid rgba(31,95,91,.35);background:var(--card);padding:0 44px 0 16px;font-size:16px;font-weight:600;color:var(--ink);box-shadow:var(--shadow)}
+.actbar{position:sticky;bottom:calc(96px + env(safe-area-inset-bottom));z-index:12;display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:8px;margin-top:16px;padding:8px;border-radius:20px;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border:1px solid rgba(233,224,206,.9);box-shadow:0 10px 28px rgba(40,30,10,.16)}
+html[data-mode="night"] .actbar{background:rgba(27,34,38,.92);border-color:var(--line)}
+.actbar .btn{min-height:52px;padding:0 10px}
+.actbar .btn.pri{font-size:16px}
+.ab-ic{flex-direction:column;gap:2px;font-size:12px;min-height:52px}
+.ab-ic span{font-size:12px;line-height:1}
+details.card summary::-webkit-details-marker{color:var(--teal)}
 .hero2{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 20px;color:#FBF7EF;background:radial-gradient(600px 300px at 100% 0%,rgba(242,208,122,.28),transparent 60%),linear-gradient(150deg,#2A7A74 0%,#1F5F5B 40%,#0F3533 100%);box-shadow:var(--shadow2)}
 .hero2::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:18px solid rgba(242,208,122,.12)}
 .hero2-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
@@ -1372,10 +1382,10 @@ async function viewCreate(box){
    </div>
    <div style="margin-top:16px"><canvas class="preview" id="c-cv" aria-label="Card preview"></canvas></div>
    <div class="seg" style="margin-top:14px"><button type="button" data-s="0" class="${!c.story?'on':''}">Post (4:5)</button><button type="button" data-s="1" class="${c.story?'on':''}">Status (9:16)</button></div>
-   <div class="stack" style="margin-top:18px">
-     <button class="btn pri block" type="button" id="c-wa">${ic('share')}Share to WhatsApp, Instagram, Facebook...</button>
-     <div class="grid2"><button class="btn" type="button" id="c-dl">${ic('download')}Save to Photos</button><button class="btn" type="button" id="c-post">${ic('people')}Post to Community</button></div>
-     <p class="small muted center">Your join link is added below the card when you share it.</p>
+   <div class="actbar">
+     <button class="btn pri" type="button" id="c-wa">${ic('share')}Share</button>
+     <button class="btn ab-ic" type="button" id="c-dl" aria-label="Save to Photos">${ic('download')}<span>Save</span></button>
+     <button class="btn ab-ic" type="button" id="c-post" aria-label="Post to Community">${ic('people')}<span>Post</span></button>
    </div>`;
   $$('#c-type button').forEach(b=>b.onclick=()=>openCreate({type:b.dataset.k}));
   $('#c-moment').onclick=()=>go('moment');
@@ -1485,30 +1495,27 @@ async function viewMoment(box){
       <div class="section"><div class="row between"><h2>Scenes of Rwanda</h2><button class="btn small" type="button" data-gal>See all</button></div><div class="scgrid" id="m-scenes-mini"></div></div>
       <p class="small muted center" style="margin-top:14px">Step 2: choose a verse. Step 3: share it.</p>`;
   }else{
-    const chips=[['Today\'s verse',today],...state.favs.slice(0,4).map(r=>['Saved',r]),...SM_VERSES];
     box.innerHTML=`<h1>Share the moment</h1>
       <div style="margin-top:12px"><canvas class="preview" id="c-cv" aria-label="Your moment card"></canvas></div>
-      <div class="card stack" style="margin-top:14px;gap:10px"><span style="font-weight:600">Choose a verse</span>
-        <div class="chips" id="m-chips">${chips.map(([l,r])=>`<button type="button" class="chip ${m.ref===r?'on':''}" data-r="${esc(r)}">${esc(l)}<span class="small" style="opacity:.75;margin-left:6px">${esc(r)}</span></button>`).join('')}</div>
-        <label class="field">Or type any verse<div class="row"><input type="text" id="m-ref" value="${esc(m.ref)}" placeholder="e.g. Psalm 23:1"><button class="btn small" type="button" id="m-load">Use</button></div></label>
-        <button class="btn small" type="button" id="m-learn" style="align-self:flex-start">${ic('book',16)}Learn more about this verse</button>
+      <div class="card stack" style="margin-top:14px;gap:12px">
+        <div class="row between"><span style="font-weight:600">Verse</span><button class="link-btn" type="button" id="m-learn">${ic('book',16)} Learn more</button></div>
+        ${verseSelectHTML('m-vsel',m.ref,[['For this moment',[['Today\'s verse',today],...SM_VERSES]]])}
+        <div class="grid2" style="gap:10px">
+          <div class="seg three" id="m-pos">${[['top','Top'],['middle','Middle'],['bottom','Bottom']].map(([k,l])=>`<button type="button" data-k="${k}" class="${m.pos===k?'on':''}">${l}</button>`).join('')}</div>
+          <div class="seg" id="m-size"><button type="button" data-s="0" class="${!m.story?'on':''}">Post</button><button type="button" data-s="1" class="${m.story?'on':''}">Status</button></div>
+        </div>
       </div>
-      <div class="card stack" style="margin-top:14px;gap:10px"><span style="font-weight:600">Where should the verse go?</span>
-        <div class="seg three" id="m-pos">${[['top','Top'],['middle','Middle'],['bottom','Bottom']].map(([k,l])=>`<button type="button" data-k="${k}" class="${m.pos===k?'on':''}">${l}</button>`).join('')}</div>
-        <div class="seg" id="m-size"><button type="button" data-s="0" class="${!m.story?'on':''}">Post (4:5)</button><button type="button" data-s="1" class="${m.story?'on':''}">Status (9:16)</button></div>
-      </div>
-      <div class="stack" style="margin-top:16px">
-        <button class="btn pri block" type="button" id="m-share">${ic('share')}Share the moment</button>
-        <div class="grid2"><button class="btn" type="button" id="m-save">${ic('download')}Save to Photos</button><button class="btn" type="button" id="m-post">${ic('people')}Post to Community</button></div>
-        <div class="card stack" style="gap:10px"><span class="small muted">Change the picture</span>${pick}</div>
+      <details class="card" style="margin-top:12px"><summary style="font-weight:600;cursor:pointer">Change the picture</summary><div style="margin-top:12px">${pick}</div></details>
+      <div class="actbar">
+        <button class="btn pri" type="button" id="m-share">${ic('share')}Share</button>
+        <button class="btn ab-ic" type="button" id="m-save" aria-label="Save to Photos">${ic('download')}<span>Save</span></button>
+        <button class="btn ab-ic" type="button" id="m-post" aria-label="Post to Community">${ic('people')}<span>Post</span></button>
       </div>`;
     const draw=async()=>{const cv=$('#c-cv');if(!cv)return;let p;try{p=await getPassage(m.ref);}catch(e){p={text:'Connect to the internet to load this verse.'};}
       if(hasBlocked(m.note))return toast('Please keep words kind and clean');
       await drawCard(cv,{clean:true,theme:'plain-cream',story:m.story,layout:'none',bgSrc:m.photo,credit:creditFor(m.photo),momentPos:m.pos,type:'verse',label:'This moment',text:p.text,ref:m.ref,name:state.me.display_name,sub:m.note.trim()||'Sharing this moment with God\'s Word'});};
     let t;const soon=()=>{clearTimeout(t);t=setTimeout(draw,250);};
-    $$('#m-chips .chip').forEach(b=>b.onclick=()=>{m.ref=b.dataset.r;$('#m-ref').value=m.ref;$$('#m-chips .chip').forEach(x=>x.classList.toggle('on',x.dataset.r===m.ref));draw();});
-    const useRef=()=>{const v=$('#m-ref').value.trim();if(!parseRef(v))return toast('Type a verse like Psalm 23:1');m.ref=v;$$('#m-chips .chip').forEach(x=>x.classList.toggle('on',x.dataset.r===m.ref));draw();};
-    $('#m-load').onclick=useRef;$('#m-ref').onkeydown=e=>{if(e.key==='Enter')useRef();};
+    bindVerseSelect('m-vsel',r=>{m.ref=r;draw();});
     $('#m-learn').onclick=()=>openVerse(m.ref);
     $$('#m-pos button').forEach(b=>b.onclick=()=>{m.pos=b.dataset.k;$$('#m-pos button').forEach(x=>x.classList.toggle('on',x===b));draw();});
     $$('#m-size button').forEach(b=>b.onclick=()=>{m.story=b.dataset.s==='1';$$('#m-size button').forEach(x=>x.classList.toggle('on',x===b));draw();});
@@ -1523,6 +1530,21 @@ async function viewMoment(box){
     el.innerHTML=l.length?l.map(x=>sceneTile(x)).join(''):'<p class="small muted">Beautiful photos of Rwanda will appear here soon.</p>';
     $$('[data-sc]',el).forEach(b=>b.onclick=()=>useScene(l.find(y=>y.id===+b.dataset.sc).image_url));}).catch(()=>{});
 }
+// One dropdown for choosing a verse: suggestions first, then saved verses, then every topic
+function verseSelectHTML(id,cur,first){
+  const groups=[...first,...(state.favs.length?[['Saved by you',state.favs.slice(0,12)]]:[]),...Object.entries(ST_TOPICS).filter(([k])=>!['Morning','Evening'].includes(k))];
+  let found=false;
+  let html=groups.map(([g,refs])=>`<optgroup label="${esc(g)}">${refs.map(r=>{const [lab,ref]=Array.isArray(r)?r:[r,r];const sel=ref===cur&&!found;if(sel)found=true;return `<option value="${esc(ref)}" ${sel?'selected':''}>${esc(lab===ref?ref:lab+' · '+ref)}</option>`;}).join('')}</optgroup>`).join('');
+  if(!found&&cur)html=`<option value="${esc(cur)}" selected>${esc(cur)}</option>`+html;
+  return `<div class="vsel-wrap"><select id="${id}" class="vsel" aria-label="Choose a verse">${html}<option value="__type">✏️ Type another verse...</option></select></div>
+    <div class="row hide" id="${id}-typed" style="margin-top:8px"><input type="text" id="${id}-in" placeholder="e.g. Psalm 23:1"><button class="btn small pri" type="button" id="${id}-go">Use</button></div>`;
+}
+function bindVerseSelect(id,onPick){
+  const sel=$('#'+id),row=$('#'+id+'-typed'),inp=$('#'+id+'-in');
+  sel.onchange=()=>{if(sel.value==='__type'){row.classList.remove('hide');inp.focus();return;}row.classList.add('hide');onPick(sel.value);};
+  const use=()=>{const v=inp.value.trim();if(!parseRef(v))return toast('Type a verse like Psalm 23:1');onPick(v);};
+  $('#'+id+'-go').onclick=use;inp.onkeydown=e=>{if(e.key==='Enter')use();};
+}
 function fcatOf(id){const i=FRAME_GROUPS.findIndex(([,l])=>l.includes(id));return i<0?0:i;}
 function drawFramePicker(i){
   const c=state.create, el=$('#c-frames'); if(!el) return;
@@ -1534,13 +1556,9 @@ function drawFramePicker(i){
 function drawForm(){
   const c=state.create, f=$('#c-form');
   if(c.type==='verse'){
-    f.innerHTML=`<label class="field">Bible verse<div class="row"><input type="text" id="f-ref" value="${esc(c.ref)}" placeholder="e.g. Psalm 23:1"><button class="btn small" type="button" id="f-load">Load</button></div></label>
-     ${state.favs.length?`<div class="chips">${state.favs.slice(0,8).map(r=>`<button type="button" class="chip" data-r="${esc(r)}">${esc(r)}</button>`).join('')}</div>`:''}
-     <label class="field">Short note (optional)<input type="text" id="f-note" maxlength="60" value="${esc(c.note)}" placeholder="e.g. My favourite verse this week"></label>`;
-    $('#f-load').onclick=()=>{c.ref=$('#f-ref').value.trim();redraw();};
-    $('#f-ref').onkeydown=e=>{if(e.key==='Enter'){c.ref=e.target.value.trim();redraw();}};
-    $$('#c-form .chip').forEach(b=>b.onclick=()=>{c.ref=b.dataset.r;$('#f-ref').value=c.ref;redraw();});
-    $('#f-note').oninput=e=>{c.note=e.target.value;redrawSoon();};
+    const today=DAILY_VERSES[mod(dayIndex(),DAILY_VERSES.length)];
+    f.innerHTML=`<label class="field">Choose a verse</label>${verseSelectHTML('f-vsel',c.ref,[['Today',[['Today\'s verse',today]]],['Popular',DAILY_VERSES.slice(0,12)]])}`;
+    bindVerseSelect('f-vsel',r=>{c.ref=r;redraw();});
   }else if(c.type==='greeting'){
     const fe=FEELINGS[c.feeling];
     f.innerHTML=`<div class="seg three" id="f-slot">${Object.entries(SLOTS).map(([k,v])=>`<button type="button" data-k="${k}" class="${c.slot===k?'on':''}">${v.title.replace('Good ','')}</button>`).join('')}</div>
